@@ -2,7 +2,6 @@
 import type { StoriesProps, Story } from '../model/Stories.types'
 
 const props = defineProps<StoriesProps>()
-const baseURL = useRuntimeConfig().app.baseURL
 const open = ref(false)
 const frameIndex = ref(0)
 const progress = ref(0)
@@ -55,7 +54,7 @@ onBeforeUnmount(() => clearInterval(timer))
       <UiSwiper :options="options" :slide-labels="labels" :navigation="false">
         <swiper-slide v-for="item in items" :key="item.image">
           <UiAction variant="custom" size="custom" class="block w-full overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2" @click="showStory(item)">
-            <NuxtPicture :src="`${baseURL}${item.image}`" :alt="item.title" class="block w-full" :img-attrs="{ class: 'block w-full', loading: 'lazy' }" />
+            <NuxtPicture :src="item.image" :alt="item.title" class="block w-full" :img-attrs="{ class: 'block w-full', loading: 'lazy' }" />
           </UiAction>
         </swiper-slide>
         <template #controls="{ activePage, pageCount }">
@@ -74,7 +73,7 @@ onBeforeUnmount(() => clearInterval(timer))
         </div>
         <Transition :name="`story-${direction}`" mode="out-in">
           <div :key="currentFrame.image" class="relative mx-auto w-fit max-w-full">
-            <NuxtPicture :src="`${baseURL}${currentFrame.image}`" :alt="currentFrame.title" class="block" :img-attrs="{ class: 'block max-h-[90dvh] max-w-full rounded-md object-contain' }" />
+            <NuxtPicture provider="public" :src="currentFrame.image" :alt="currentFrame.title" class="block" :img-attrs="{ class: 'block max-h-[90dvh] max-w-full rounded-md object-contain' }" />
             <UiAction v-if="currentFrame.link" :to="currentFrame.link" variant="secondary" class="absolute! bottom-2 left-1/2 w-[82%] max-w-[375px] -translate-x-1/2 px-2! py-2! text-center text-sm! whitespace-nowrap sm:py-4! sm:text-base!" @click="open = false">{{ currentFrame.linkText }}</UiAction>
           </div>
         </Transition>

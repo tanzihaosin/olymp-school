@@ -2,7 +2,6 @@
 import type { SchoolStatisticsProps } from '../model/SchoolStatistics.types'
 
 defineProps<SchoolStatisticsProps>()
-const baseURL = useRuntimeConfig().app.baseURL
 </script>
 
 <template>
@@ -17,7 +16,7 @@ const baseURL = useRuntimeConfig().app.baseURL
         <UiText variant="custom" class="text-base leading-snug">{{ regions.description }}</UiText>
       </div>
       <div class="flex items-center gap-4 flex-col min-[520px]:flex-row sm:col-span-2 md:mt-4">
-        <NuxtPicture :src="`${baseURL}${illustration}`" class="w-full shrink-0 min-[520px]:w-1/2" :img-attrs="{ class: 'w-full' }" />
+        <NuxtPicture :src="illustration" class="w-full shrink-0 min-[520px]:w-1/2" :img-attrs="{ class: 'w-full' }" />
         <UiText variant="custom" class="text-base leading-snug">{{ illustrationDescription }}</UiText>
       </div>
     </div>

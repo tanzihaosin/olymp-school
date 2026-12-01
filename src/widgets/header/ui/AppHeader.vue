@@ -3,7 +3,6 @@ import { headerData } from '../model/AppHeader.data'
 import MobileMenu from './MobileMenu.vue'
 
 const menuOpen = defineModel<boolean>({ default: false })
-const baseURL = useRuntimeConfig().app.baseURL
 </script>
 
 <template>
@@ -16,9 +15,9 @@ const baseURL = useRuntimeConfig().app.baseURL
         variant="custom"
         size="custom"
       >
-        <img
+        <NuxtImg
           v-if="logo.kind === 'image'"
-          :src="`${baseURL}${logo.image}`"
+          :src="logo.image"
           alt=""
           class="w-28 sm:w-35"
         />

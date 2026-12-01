@@ -4,7 +4,7 @@ export const headerData: AppHeaderProps = {
   logos: [
     {
       link: '/',
-      image: 'images/osh-logo.png',
+      image: '/images/osh-logo.png',
       kind: 'image',
     },
     { link: 'https://mipt.ru/', image: 'mipt', kind: 'svg' },

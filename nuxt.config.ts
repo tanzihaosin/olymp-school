@@ -1,4 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
+import { resolve } from 'node:path'
+
 
 export default defineNuxtConfig({
   modules: [
@@ -18,5 +20,6 @@ export default defineNuxtConfig({
   css: ['~/app/styles/main.css'],
   components: [{ path: './shared/ui', prefix: 'ui', extensions: ['vue'] }],
   vite: { plugins: [tailwindcss()] },
+  image: { dirs: [resolve(process.cwd(), 'public')], providers: { public: { provider: resolve(process.cwd(), 'src/shared/lib/image-provider/index.ts') } } },
   svgo: { defaultImport: 'component', componentPrefix: 'icon', autoImportPath: false },
 })

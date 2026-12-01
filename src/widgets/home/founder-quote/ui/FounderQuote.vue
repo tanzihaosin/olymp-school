@@ -2,7 +2,6 @@
 import type { FounderQuoteProps } from '../model/FounderQuote.types'
 
 defineProps<FounderQuoteProps>()
-const baseURL = useRuntimeConfig().app.baseURL
 </script>
 
 <template>
@@ -22,7 +21,7 @@ const baseURL = useRuntimeConfig().app.baseURL
         class="relative w-full max-w-[250px] self-end max-[950px]:max-w-[220px] max-[880px]:absolute max-[880px]:right-0 max-[880px]:bottom-0 max-[880px]:max-w-[260px] max-[525px]:-right-12 max-[525px]:max-w-[220px]"
       >
         <NuxtPicture
-          :src="`${baseURL}${image}`"
+          :src="image"
           :alt="name"
           class="absolute right-0 bottom-0 w-full"
           :img-attrs="{ class: 'w-full' }"

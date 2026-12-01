@@ -2,8 +2,7 @@
 import type { HeroSectionProps } from '../model/HeroSection.types'
 
 defineProps<HeroSectionProps>()
-const baseURL = useRuntimeConfig().app.baseURL
-const image = (name: string) => `${baseURL}images/hero/${name}`
+const image = (name: string) => `/images/hero/${name}`
 </script>
 
 <template>

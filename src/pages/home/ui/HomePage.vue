@@ -4,6 +4,7 @@ import { Stories } from '~/widgets/home/stories'
 import { FounderQuote } from '~/widgets/home/founder-quote'
 import { AboutSchool } from '~/widgets/home/about-school'
 import { SchoolStatistics } from '~/widgets/home/school-statistics'
+import { Atmosphere } from '~/widgets/home/atmosphere'
 import { data } from '../model/HomePage.data'
 </script>
 
@@ -19,5 +20,6 @@ import { data } from '../model/HomePage.data'
     <FounderQuote v-bind="data.founderQuote" />
     <AboutSchool v-bind="data.aboutSchool" />
     <SchoolStatistics v-bind="data.schoolStatistics" />
+    <Atmosphere v-bind="data.atmosphere" />
   </div>
 </template>
