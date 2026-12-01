@@ -1,8 +1,10 @@
-﻿<script setup lang="ts">
-import { data } from '../model/HomePage.data'
+<script setup lang="ts">
 import { HeroSection } from '~/widgets/home/hero-section'
-import { FounderQuote } from '~/widgets/home/founder-quote'
 import { Stories } from '~/widgets/home/stories'
+import { FounderQuote } from '~/widgets/home/founder-quote'
+import { AboutSchool } from '~/widgets/home/about-school'
+import { SchoolStatistics } from '~/widgets/home/school-statistics'
+import { data } from '../model/HomePage.data'
 </script>
 
 <template>
@@ -15,7 +17,7 @@ import { Stories } from '~/widgets/home/stories'
     <HeroSection v-bind="data.hero" />
     <Stories v-bind="data.stories" />
     <FounderQuote v-bind="data.founderQuote" />
+    <AboutSchool v-bind="data.aboutSchool" />
+    <SchoolStatistics v-bind="data.schoolStatistics" />
   </div>
 </template>
-
-

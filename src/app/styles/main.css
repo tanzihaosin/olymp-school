@@ -1,7 +1,16 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'NauryzRedKeds';
+  src: url('../assets/fonts/nauryzredkeds.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: 'Nunito Sans', sans-serif;
+  --font-display: 'NauryzRedKeds', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
   --default-font-size: 16px;
