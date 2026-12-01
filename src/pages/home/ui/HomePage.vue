@@ -6,6 +6,7 @@ import { AboutSchool } from '~/widgets/home/about-school'
 import { SchoolStatistics } from '~/widgets/home/school-statistics'
 import { Atmosphere } from '~/widgets/home/atmosphere'
 import { Directions } from '~/widgets/home/directions'
+import { SessionDates } from '~/widgets/home/session-dates'
 import { data } from '../model/HomePage.data'
 </script>
 
@@ -23,5 +24,6 @@ import { data } from '../model/HomePage.data'
     <SchoolStatistics v-bind="data.schoolStatistics" />
     <Atmosphere v-bind="data.atmosphere" />
     <Directions v-bind="data.directions" />
+    <SessionDates v-bind="data.sessionDates" />
   </div>
 </template>

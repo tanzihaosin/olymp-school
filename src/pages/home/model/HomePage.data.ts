@@ -5,6 +5,7 @@ import type { AboutSchoolProps } from '~/widgets/home/about-school'
 import type { SchoolStatisticsProps } from '~/widgets/home/school-statistics'
 import type { AtmosphereProps } from '~/widgets/home/atmosphere'
 import type { DirectionsProps } from '~/widgets/home/directions'
+import type { SessionDatesProps } from '~/widgets/home/session-dates'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -117,6 +118,16 @@ export const data = {
       { title: typograf('Математика'), levels: ['Основной', 'Профи'].map(typograf), description: typograf('Учим видеть нестандартные подходы и осваивать методы решения задач, выходящих за рамки школьной программы, с акцентом на задания регионального этапа ВсОШ и перечневых олимпиад'), link: 'https://edu.mipt.ru/olymp-school/math/', person: { name: typograf('Дениско В. В.'), role: typograf('методист'), image: '/images/directions/math.png' } },
     ],
   },
+  sessionDates: {
+    title: typograf('Даты зимних смен'),
+    date: typograf('4–12 января'),
+    location: typograf('очно, кампус МФТИ'),
+    noticeTitle: typograf('Пропуск школьных занятий'),
+    paragraphs: [
+      'Не переживайте из-за пропуска первых учебных дней в школе. Мы поможем подтвердить ваше участие в смене.',
+      'Все участники зимней смены пройдут обучение по дополнительной общеобразовательной программе. По завершении программы в личном кабинете участника будет доступен сертификат о прохождении обучения. При необходимости мы можем предоставить справку об участии в программе.',
+    ].map(typograf),
+  },
 } satisfies {
   marquee: string[]
   hero: HeroSectionProps
@@ -126,4 +137,5 @@ export const data = {
   schoolStatistics: SchoolStatisticsProps
   atmosphere: AtmosphereProps
   directions: DirectionsProps
+  sessionDates: SessionDatesProps
 }
