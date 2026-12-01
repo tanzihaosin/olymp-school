@@ -1,12 +1,16 @@
 <script setup lang="ts">
+import { useWindowScroll } from '@vueuse/core'
 import { headerData } from '../model/AppHeader.data'
 import MobileMenu from './MobileMenu.vue'
 
 const menuOpen = defineModel<boolean>({ default: false })
+const { y } = useWindowScroll()
+const scrolled = computed(() => y.value > 0)
 </script>
 
 <template>
-  <header class="container flex items-center justify-between gap-6 py-3 lg:py-6">
+  <header class="sticky top-0 z-40 bg-white transition-shadow" :class="{ 'shadow-[0_1px_9px_var(--color-header-shadow)]': scrolled }">
+    <div class="container flex items-center justify-between gap-6 transition-[padding] duration-200" :class="scrolled ? 'py-1 lg:py-2' : 'py-3 lg:py-6'">
     <div class="flex items-center gap-4">
       <UiAction
         v-for="logo in headerData.logos"
@@ -19,9 +23,9 @@ const menuOpen = defineModel<boolean>({ default: false })
           v-if="logo.kind === 'image'"
           :src="logo.image"
           alt=""
-          class="w-28 sm:w-35"
+          class="transition-[width] duration-200" :class="scrolled ? 'w-20 sm:w-24' : 'w-28 sm:w-35'"
         />
-        <UiSvg v-else :name="logo.image" class="w-19 sm:w-21" />
+        <UiSvg v-else :name="logo.image" class="transition-[width] duration-200" :class="scrolled ? 'w-14 sm:w-16' : 'w-19 sm:w-21'" />
       </UiAction>
     </div>
 
@@ -51,6 +55,7 @@ const menuOpen = defineModel<boolean>({ default: false })
       class="text-primary hover:text-primary-dark p-2 focus-visible:outline-offset-4 xl:hidden"
       @click="menuOpen = true"
     />
+    </div>
   </header>
   <MobileMenu v-model="menuOpen" :config="headerData" />
 </template>

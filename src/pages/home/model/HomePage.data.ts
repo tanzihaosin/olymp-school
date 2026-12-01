@@ -6,6 +6,7 @@ import type { SchoolStatisticsProps } from '~/widgets/home/school-statistics'
 import type { AtmosphereProps } from '~/widgets/home/atmosphere'
 import type { DirectionsProps } from '~/widgets/home/directions'
 import type { SessionDatesProps } from '~/widgets/home/session-dates'
+import type { SessionFormatProps } from '~/widgets/session-format'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -128,6 +129,16 @@ export const data = {
       'Все участники зимней смены пройдут обучение по дополнительной общеобразовательной программе. По завершении программы в личном кабинете участника будет доступен сертификат о прохождении обучения. При необходимости мы можем предоставить справку об участии в программе.',
     ].map(typograf),
   },
+  sessionFormat: {
+    title: typograf('Как проходят?'),
+    duration: typograf('9'),
+    durationLabel: typograf('дней'),
+    format: typograf('очно'),
+    description: typograf('На кампусе МФТИ — интенсивная подготовка и максимальное погружение в студенческую атмосферу Физтеха'),
+    features: ['Ключевые олимпиадные темы', 'Дорешки', '2 тренировочные олимпиады', 'Комфортное общежитие', '5-разовое питание', 'Безопасность', 'Спортивные мероприятия', 'Развлекательные мероприятия'].map(typograf),
+    images: Array.from({ length: 9 }, (_, index) => '/images/session-format/' + (index + 1) + '.png'),
+    action: { text: typograf('Выбрать направление'), link: '/#direction' },
+  },
 } satisfies {
   marquee: string[]
   hero: HeroSectionProps
@@ -138,4 +149,5 @@ export const data = {
   atmosphere: AtmosphereProps
   directions: DirectionsProps
   sessionDates: SessionDatesProps
+  sessionFormat: SessionFormatProps
 }
