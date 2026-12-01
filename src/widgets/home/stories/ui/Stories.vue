@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import type { StoriesProps, Story } from '../model/Stories.types'
 
 const props = defineProps<StoriesProps>()
@@ -64,16 +64,16 @@ onBeforeUnmount(() => clearInterval(timer))
         </template>
       </UiSwiper>
     </div>
-    <UiModal v-model="open" appearance="bare" @keydown.left.prevent="previous" @keydown.right.prevent="next">
-      <div v-if="currentFrame" class="relative mx-auto w-full pt-5">
+    <UiModal v-model="open" appearance="bare" size="full" @keydown.left.prevent="previous" @keydown.right.prevent="next">
+      <div v-if="currentFrame" class="relative mx-auto w-[calc(100%-2rem)] pt-5 sm:w-full">
         <div class="absolute inset-x-0 top-0 z-10 flex gap-1">
           <div v-for="(_, index) in frames" :key="index" class="h-1 flex-1 overflow-hidden rounded-full bg-white/70">
             <div class="h-full bg-primary transition-[width] duration-100 motion-reduce:transition-none" :style="{ width: `${index < frameIndex ? 100 : index === frameIndex ? progress : 0}%` }" />
           </div>
         </div>
         <Transition :name="`story-${direction}`" mode="out-in">
-          <div :key="currentFrame.image" class="relative mx-auto w-fit max-w-full">
-            <NuxtPicture provider="public" :src="currentFrame.image" :alt="currentFrame.title" class="block" :img-attrs="{ class: 'block max-h-[90dvh] max-w-full rounded-md object-contain' }" />
+          <div :key="currentFrame.image" class="relative mx-auto w-full max-w-full sm:w-fit">
+            <NuxtPicture provider="public" :src="currentFrame.image" :alt="currentFrame.title" class="block" :img-attrs="{ class: 'block w-full max-w-full rounded-md object-contain sm:max-h-[90dvh]' }" />
             <UiAction v-if="currentFrame.link" :to="currentFrame.link" variant="secondary" class="absolute! bottom-2 left-1/2 w-[82%] max-w-[375px] -translate-x-1/2 px-2! py-2! text-center text-sm! whitespace-nowrap sm:py-4! sm:text-base!" @click="open = false">{{ currentFrame.linkText }}</UiAction>
           </div>
         </Transition>

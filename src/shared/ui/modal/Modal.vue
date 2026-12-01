@@ -40,13 +40,13 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="open"
-        :class="[MODAL_OVERLAY_CLASSES, size === 'full' ? 'p-0' : 'p-4', appearance === 'bare' && 'bg-black/70!']"
+        :class="[MODAL_OVERLAY_CLASSES, size === 'full' ? 'p-0' : 'p-4', appearance === 'bare' && 'bg-black/70!', appearance === 'bare' && size === 'full' && 'items-start! overflow-y-auto sm:items-center!']"
         data-testid="modal-overlay"
         @click.self="close"
       >
         <div
           v-bind="$attrs"
-          :class="appearance === 'bare' ? 'relative w-full max-w-[650px] outline-none' : [MODAL_BASE_CLASSES, MODAL_SIZE_CLASSES[size]]"
+          :class="appearance === 'bare' ? ['relative w-full max-w-[650px] outline-none', size === 'full' && 'my-auto'] : [MODAL_BASE_CLASSES, MODAL_SIZE_CLASSES[size]]"
         >
           <header
             v-if="appearance !== 'bare' && (title || closable)"

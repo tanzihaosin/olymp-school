@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -12,9 +14,10 @@ export default defineNuxtConfig({
     'nuxt-swiper',
   ],
   compatibilityDate: '2025-07-15',
+  app: { head: { htmlAttrs: { lang: 'ru' }, link: [{ rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` }] } },
   devtools: { enabled: true },
   typescript: { typeCheck: true },
-  runtimeConfig: { public: { yandexMapsApiKey: 'a91fa4b8-dbd9-485a-89ea-d5993f328064' } },
+  runtimeConfig: { public: { siteUrl: '', yandexMapsApiKey: 'a91fa4b8-dbd9-485a-89ea-d5993f328064' } },
   srcDir: './src',
   dir: { app: 'app/entrypoint', pages: 'app/routes', layouts: 'app/layouts' },
   css: ['~/app/styles/main.css'],

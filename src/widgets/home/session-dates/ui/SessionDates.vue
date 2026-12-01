@@ -6,7 +6,7 @@ defineProps<SessionDatesProps>()
 
 <template>
   <section class="container overflow-hidden py-12 md:py-20">
-    <UiHeading as="h2" variant="custom" class="font-display text-primary-dark text-4xl leading-none font-bold uppercase md:text-6xl">{{ title }}</UiHeading>
+    <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <div class="bg-primary-light mt-6 flex flex-col overflow-hidden rounded-2xl md:flex-row">
       <div class="bg-primary flex w-full shrink-0 flex-col items-center justify-center rounded-2xl px-6 py-10 text-white md:w-[42%]">
         <UiText variant="custom" class="font-sans mb-3 text-center text-[32px] leading-none font-semibold lg:text-5xl">{{ date }}</UiText>

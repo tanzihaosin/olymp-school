@@ -9,7 +9,7 @@ const imageLayout = ['col-span-1', 'col-span-2', 'col-span-3 lg:col-span-2', 'co
 <template>
   <section class="container overflow-hidden py-12 md:py-20">
     <div class="space-y-9">
-      <UiHeading as="h2" variant="custom" class="font-display text-primary-dark text-[clamp(1.25rem,7vw,2.25rem)] leading-none font-bold uppercase md:text-6xl">{{ title }}</UiHeading>
+      <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
       <div class="flex flex-col items-start gap-2 min-[660px]:flex-row min-[660px]:items-center min-[660px]:gap-5 lg:gap-24">
         <UiHeading as="h3" variant="custom" class="font-display text-primary flex shrink-0 items-center gap-3 text-6xl font-bold">
           {{ duration }} <UiText as="span" variant="custom" class="font-sans text-foreground text-base font-medium">{{ durationLabel }}</UiText>

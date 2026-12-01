@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import type { HeroSectionProps } from '../model/HeroSection.types'
 
 defineProps<HeroSectionProps>()
@@ -17,7 +17,7 @@ const image = (name: string) => `/images/hero/${name}`
       </div>
       <div class="flex flex-wrap items-start gap-x-5 gap-y-3">
         <UiHeading as="h1" variant="custom" uppercase class="text-[clamp(2rem,5.2vw,4.5rem)] leading-[1.05] font-black">
-          {{ title }}<br />{{ subtitle }}
+          <span class="font-display text-[min(1em,7vw)] font-bold">{{ title }}</span><br />{{ subtitle }}
         </UiHeading>
         <UiText variant="custom" class="max-w-40 pt-1 text-sm leading-tight font-semibold md:text-base">{{ season }}</UiText>
       </div>

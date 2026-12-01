@@ -46,3 +46,7 @@ html {
 .container {
   @apply mx-auto max-w-285 px-4 min-[1140px]:px-0;
 }
+
+@utility section-heading {
+  @apply font-display text-primary-dark text-[clamp(1.25rem,7vw,2.25rem)] leading-[1.05] font-bold uppercase [overflow-wrap:anywhere] md:text-6xl;
+}

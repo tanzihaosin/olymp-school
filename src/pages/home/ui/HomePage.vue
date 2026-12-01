@@ -13,6 +13,25 @@ import { Faq } from '~/widgets/faq'
 import { Contacts } from '~/widgets/contacts'
 import { ContactForm } from '~/widgets/contact-form'
 import { data } from '../model/HomePage.data'
+
+const config = useRuntimeConfig()
+const siteUrl = config.public.siteUrl
+const ogImage = siteUrl ? new URL('images/hero/main.png', siteUrl.endsWith('/') ? siteUrl : siteUrl + '/').href : undefined
+
+useSeoMeta({
+  title: data.seo.title,
+  description: data.seo.description,
+  ogTitle: data.seo.title,
+  ogDescription: data.seo.description,
+  ogSiteName: 'Олимпиадные школы МФТИ',
+  ogLocale: 'ru_RU',
+  ogType: 'website',
+  ogUrl: siteUrl || undefined,
+  ogImage,
+  twitterCard: ogImage ? 'summary_large_image' : 'summary',
+})
+
+if (siteUrl) useHead({ link: [{ rel: 'canonical', href: siteUrl }] })
 </script>
 
 <template>

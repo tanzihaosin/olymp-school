@@ -12,6 +12,10 @@ import type { FaqProps } from '~/widgets/faq'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
+  seo: {
+    title: typograf('Олимпиадные школы МФТИ — подготовка к олимпиадам'),
+    description: typograf('Олимпиадные школы МФТИ — подготовка школьников к олимпиадам по математике, физике и информатике. Очные смены на кампусе МФТИ с 2013 года.'),
+  },
   marquee: ['Идет регистрация', 'Ближайшие смены'].map(typograf),
   hero: {
     title: typograf('Олимпиадные'),
@@ -271,6 +275,7 @@ export const data = {
   },
 
 } satisfies {
+  seo: { title: string, description: string }
   marquee: string[]
   hero: HeroSectionProps
   stories: StoriesProps

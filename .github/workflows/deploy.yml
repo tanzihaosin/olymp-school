@@ -27,14 +27,17 @@ jobs:
       - name: Configure base URL
         env:
           MAPS_API_KEY: ${{ vars.NUXT_PUBLIC_YANDEX_MAPS_API_KEY }}
+          SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
         shell: bash
         run: |
           repo="${GITHUB_REPOSITORY#*/}"
           if [[ "${repo,,}" == "${GITHUB_REPOSITORY_OWNER,,}.github.io" ]]; then
-            echo "NUXT_APP_BASE_URL=/" >> "$GITHUB_ENV"
+            base_path="/"
           else
-            echo "NUXT_APP_BASE_URL=/$repo/" >> "$GITHUB_ENV"
+            base_path="/$repo/"
           fi
+          echo "NUXT_APP_BASE_URL=$base_path" >> "$GITHUB_ENV"
+          echo "NUXT_PUBLIC_SITE_URL=${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER}.github.io${base_path}}" >> "$GITHUB_ENV"
           echo "NUXT_IMAGE_PROVIDER=public" >> "$GITHUB_ENV"
           if [[ -n "$MAPS_API_KEY" ]]; then
             echo "NUXT_PUBLIC_YANDEX_MAPS_API_KEY=$MAPS_API_KEY" >> "$GITHUB_ENV"

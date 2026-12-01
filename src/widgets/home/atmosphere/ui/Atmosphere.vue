@@ -7,7 +7,7 @@ defineProps<AtmosphereProps>()
 <template>
   <section class="overflow-hidden bg-primary-light py-10 md:py-20">
     <div class="container">
-      <UiHeading as="h2" variant="custom" class="font-display text-primary-dark text-4xl leading-none font-bold uppercase md:text-6xl">{{ title }}</UiHeading>
+      <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
       <div class="mt-9 flex flex-col gap-6">
         <div v-for="(row, index) in rows" :key="row.image" class="grid items-stretch gap-5 md:grid-cols-3 md:gap-10">
           <div class="relative md:col-span-2" :class="index % 2 === 0 ? 'md:order-2' : ''">
