@@ -2,7 +2,7 @@
 import { contactsData } from '../model/Contacts.data'
 import ContactsMap from './ContactsMap.vue'
 
-const { title, phone, email, address, socialLinks, mapUrl, reviewsUrl } = contactsData
+const { title, phone, email, address, socialLinks, map, reviewsUrl } = contactsData
 </script>
 
 <template>
@@ -22,6 +22,6 @@ const { title, phone, email, address, socialLinks, mapUrl, reviewsUrl } = contac
         </UiAction>
       </div>
     </div>
-    <ContactsMap :map-url="mapUrl" :reviews-url="reviewsUrl" />
+    <ContactsMap :map="map" :reviews-url="reviewsUrl" />
   </section>
 </template>

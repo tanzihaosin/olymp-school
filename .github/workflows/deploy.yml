@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Configure base URL
+        env:
+          MAPS_API_KEY: ${{ vars.NUXT_PUBLIC_YANDEX_MAPS_API_KEY }}
         shell: bash
         run: |
           repo="${GITHUB_REPOSITORY#*/}"
@@ -34,9 +36,10 @@ jobs:
             echo "NUXT_APP_BASE_URL=/$repo/" >> "$GITHUB_ENV"
           fi
           echo "NUXT_IMAGE_PROVIDER=public" >> "$GITHUB_ENV"
+          if [[ -n "$MAPS_API_KEY" ]]; then
+            echo "NUXT_PUBLIC_YANDEX_MAPS_API_KEY=$MAPS_API_KEY" >> "$GITHUB_ENV"
+          fi
       - run: npm run generate
-        env:
-          NUXT_PUBLIC_YANDEX_MAPS_API_KEY: ${{ vars.NUXT_PUBLIC_YANDEX_MAPS_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .output/public
