@@ -269,6 +269,7 @@ export const data = {
       },
     ],
   },
+
 } satisfies {
   marquee: string[]
   hero: HeroSectionProps
