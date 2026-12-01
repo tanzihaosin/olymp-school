@@ -18,7 +18,7 @@ const inputId = () => typeof attrs.id === 'string' ? attrs.id : generatedId
       v-bind="$attrs"
       :placeholder="placeholder"
       :disabled="disabled"
-      :class="['min-h-25 w-full resize-y rounded-[9px] border bg-transparent px-5 py-4 text-base font-light text-primary placeholder:text-primary/70 outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
+      :class="['h-16 min-h-16 w-full resize-y overflow-y-auto rounded-[9px] border bg-primary-light px-5 py-[19px] text-base font-normal text-foreground placeholder:text-foreground outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
     />
     <p v-if="error" :id="`${inputId()}-error`" class="text-error mt-1 text-xs">{{ error }}</p>
     <p v-else-if="hint" :id="`${inputId()}-hint`" class="mt-1 text-xs">{{ hint }}</p>

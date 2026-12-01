@@ -11,6 +11,7 @@ import { SessionFormat } from '~/widgets/session-format'
 import { Price } from '~/widgets/price'
 import { Faq } from '~/widgets/faq'
 import { Contacts } from '~/widgets/contacts'
+import { ContactForm } from '~/widgets/contact-form'
 import { data } from '../model/HomePage.data'
 </script>
 
@@ -33,5 +34,6 @@ import { data } from '../model/HomePage.data'
     <Price v-bind="data.price" />
     <Faq v-bind="data.faq" />
     <Contacts />
+    <ContactForm />
   </div>
 </template>

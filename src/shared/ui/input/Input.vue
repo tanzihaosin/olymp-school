@@ -7,7 +7,7 @@ const model = defineModel<string | number>()
 const generatedId = useId()
 const attrs = useAttrs()
 const inputId = () => typeof attrs.id === 'string' ? attrs.id : generatedId
-const fieldClasses = 'w-full rounded-[9px] border bg-transparent px-5 py-4 text-base font-light text-primary placeholder:text-primary/70 outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50'
+const fieldClasses = 'w-full rounded-[9px] border bg-primary-light px-5 py-5 text-base font-normal text-foreground placeholder:text-foreground outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50'
 </script>
 
 <template>
@@ -20,7 +20,7 @@ const fieldClasses = 'w-full rounded-[9px] border bg-transparent px-5 py-4 text-
       :type="type"
       :placeholder="placeholder"
       :disabled="disabled"
-      :class="[fieldClasses, 'h-14', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
+      :class="[fieldClasses, 'h-16', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
     >
     <p v-if="error" :id="`${inputId()}-error`" class="text-error mt-1 text-xs">{{ error }}</p>
     <p v-else-if="hint" :id="`${inputId()}-hint`" class="mt-1 text-xs">{{ hint }}</p>

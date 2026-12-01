@@ -21,7 +21,7 @@ const id = () => typeof attrs.id === 'string' ? attrs.id : generatedId
 
 <template>
   <div :class="$attrs.class">
-    <label :for="id()" class="mb-1 block text-sm font-light" :class="error && 'text-error'">{{ label }}</label>
+    <label v-if="label" :for="id()" class="mb-1 block text-sm font-light" :class="error && 'text-error'">{{ label }}</label>
     <input
       :id="id()"
       ref="input"
@@ -31,7 +31,7 @@ const id = () => typeof attrs.id === 'string' ? attrs.id : generatedId
       :readonly="loading"
       type="tel"
       autocomplete="tel"
-      :class="['h-14 w-full rounded-[9px] border bg-transparent px-5 py-4 text-base font-light text-primary outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
+      :class="['h-16 w-full rounded-[9px] border bg-primary-light px-5 py-5 text-base font-normal text-foreground outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
     >
     <p v-if="error && errorMessage" :id="`${id()}-error`" class="text-error mt-1 text-xs">{{ errorMessage }}</p>
     <p v-if="fallback" :id="`${id()}-fallback`" class="mt-1 text-xs">Не удалось загрузить выбор страны и полную проверку номера. Введите номер с кодом страны, например +7.</p>
@@ -39,8 +39,8 @@ const id = () => typeof attrs.id === 'string' ? attrs.id : generatedId
 </template>
 
 <style scoped>
-:deep(.iti) { width: 100%; --iti-border-color: var(--color-foreground-muted); --iti-dropdown-bg: var(--color-foreground); --iti-hover-color: rgb(22 25 37 / 8%); --iti-dialcode-color: var(--color-primary); }
-:deep(.iti__country-selector) { color: var(--color-primary); }
-:deep(.iti__search-input) { color: var(--color-primary); background: var(--color-foreground); }
+:deep(.iti) { width: 100%; --iti-border-color: var(--color-foreground-muted); --iti-dropdown-bg: #fff; --iti-hover-color: rgb(22 25 37 / 8%); --iti-dialcode-color: var(--color-foreground); }
+:deep(.iti__country-selector), :deep(.iti__selected-dial-code) { color: var(--color-foreground); }
+:deep(.iti__search-input) { color: var(--color-foreground); background: #fff; }
 :deep(.iti__selected-country:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: -3px; }
 </style>
