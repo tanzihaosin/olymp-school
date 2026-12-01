@@ -8,6 +8,7 @@ import { Atmosphere } from '~/widgets/home/atmosphere'
 import { Directions } from '~/widgets/home/directions'
 import { SessionDates } from '~/widgets/home/session-dates'
 import { SessionFormat } from '~/widgets/session-format'
+import { Price } from '~/widgets/price'
 import { data } from '../model/HomePage.data'
 </script>
 
@@ -27,5 +28,6 @@ import { data } from '../model/HomePage.data'
     <Directions v-bind="data.directions" />
     <SessionDates v-bind="data.sessionDates" />
     <SessionFormat v-bind="data.sessionFormat" />
+    <Price v-bind="data.price" />
   </div>
 </template>

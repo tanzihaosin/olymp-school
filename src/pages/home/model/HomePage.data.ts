@@ -7,6 +7,7 @@ import type { AtmosphereProps } from '~/widgets/home/atmosphere'
 import type { DirectionsProps } from '~/widgets/home/directions'
 import type { SessionDatesProps } from '~/widgets/home/session-dates'
 import type { SessionFormatProps } from '~/widgets/session-format'
+import type { PriceProps } from '~/widgets/price'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -139,6 +140,26 @@ export const data = {
     images: Array.from({ length: 9 }, (_, index) => '/images/session-format/' + (index + 1) + '.png'),
     action: { text: typograf('Выбрать направление'), link: '/#direction' },
   },
+  price: {
+    title: typograf('Стоимость'),
+    amount: typograf('138 000 ₽'),
+    included: [
+      { text: typograf('Образовательная программа') },
+      { text: typograf('5-разовое питание'), highlighted: true },
+      { text: typograf('Проживание в общежитии на кампусе МФТИ'), highlighted: true },
+      { text: typograf('Мерч') },
+      { text: typograf('Вечерние мероприятия'), highlighted: true },
+      { text: typograf('Сертификат') },
+    ],
+    description: typograf('Мы ценим каждого участника и хотим сделать обучение доступным. У нас действуют различные скидки, которые можно комбинировать.'),
+    benefits: [
+      { icon: 'price-olympiad', title: typograf('я олимпиадник'), discount: typograf('от 10 до 30%'), description: typograf('Победитель или призёр профильной олимпиады') },
+      { icon: 'price-returning', title: typograf('я вернулся'), discount: typograf('от 5 до 20%'), description: typograf('Участники Олимпиадных школ, которые приезжают в третий и более раз') },
+      { icon: 'price-family', title: typograf('нас много'), discount: typograf('от 10 до 30%'), description: typograf('Дети из многодетных семей') },
+      { icon: 'price-school', title: typograf('учусь в ЗФТШ'), discount: typograf('10%'), description: typograf('Учащиеся в ЗФТШ МФТИ') },
+    ],
+    action: { text: typograf('Выбрать направление'), link: '/#direction' },
+  },
 } satisfies {
   marquee: string[]
   hero: HeroSectionProps
@@ -150,4 +171,5 @@ export const data = {
   directions: DirectionsProps
   sessionDates: SessionDatesProps
   sessionFormat: SessionFormatProps
+  price: PriceProps
 }
