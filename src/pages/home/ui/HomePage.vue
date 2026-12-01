@@ -9,6 +9,7 @@ import { Directions } from '~/widgets/home/directions'
 import { SessionDates } from '~/widgets/home/session-dates'
 import { SessionFormat } from '~/widgets/session-format'
 import { Price } from '~/widgets/price'
+import { Faq } from '~/widgets/faq'
 import { data } from '../model/HomePage.data'
 </script>
 
@@ -29,5 +30,6 @@ import { data } from '../model/HomePage.data'
     <SessionDates v-bind="data.sessionDates" />
     <SessionFormat v-bind="data.sessionFormat" />
     <Price v-bind="data.price" />
+    <Faq v-bind="data.faq" />
   </div>
 </template>

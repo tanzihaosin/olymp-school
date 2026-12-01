@@ -12,9 +12,10 @@ const FILLED_ITEM = {
 
 export const TABS_CLASSES: Record<TabsStyleKey, TabsClasses> = {
   primary: {
-    ...FILLED_ITEM,
-    list: FILLED_LIST,
-    active: 'border-foreground-muted bg-foreground-muted text-primary',
+    list: 'flex flex-wrap gap-x-2 gap-y-2 md:gap-x-5',
+    item: 'px-0! py-0! text-base font-semibold uppercase md:text-xl',
+    active: 'text-primary',
+    inactive: 'text-tab-inactive hover:text-primary-dark',
   },
   dark: {
     ...FILLED_ITEM,
