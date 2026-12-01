@@ -4,6 +4,8 @@ Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduct
 
 ## Setup
 
+Use Node.js 24.15.0 or newer (or another version supported by Nuxt).
+
 Make sure to install dependencies:
 
 ```bash
@@ -77,3 +79,9 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 ## GitHub Pages
 
 In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The deployment workflow runs on pushes to `main` and can also be started manually from the Actions tab. It generates the static site in `.output/public` and publishes it to GitHub Pages, setting the repository base path automatically.
+
+## Project structure and checks
+
+The source follows the FSD structure used by hsse: `src/app` contains the Nuxt entry point, routes, layouts and global styles; shared UI belongs in `src/shared/ui`. Add FSD layers such as `pages`, `widgets`, `features` and `entities` under `src` as needed.
+
+Run `npm run lint`, `npm run lint:fsd`, `npm run typecheck`, `npm test` and `npm run test:e2e` to check the project. Unit tests go in `src` as `*.test.ts`; end-to-end tests go in `tests/e2e` (install a browser first with `npx playwright install chromium`).
