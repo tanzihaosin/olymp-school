@@ -1,5 +1,5 @@
 export type ActionVariant =
-  'primary' | 'invert' | 'disabled' | 'link' | 'custom'
+  'primary' | 'secondary' | 'invert' | 'disabled' | 'link' | 'custom'
 export type ActionSize = 'lg' | 'custom'
 
 export interface ActionProps {

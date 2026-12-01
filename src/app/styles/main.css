@@ -7,13 +7,14 @@
   --default-font-size: 16px;
   --default-line-height: 1.5;
 
-  --color-blue: #2569e8;
   --color-primary: #aa5ed6;
   --color-primary-dark: #882abf;
   --color-primary-lighter: #b745cf9c;
   --color-foreground: #000000;
   --color-foreground-muted: #b8b1a2;
   --color-stroke: #4a4a4a;
+  --color-blue: #2569e8;
+  --color-orange: #ff5b16;
   --color-error: #f00;
 }
 

@@ -6,6 +6,7 @@ import {
   ACTION_VARIANT_CLASSES,
   ACTION_SIZE_CLASSES,
   ACTION_PRIMARY_SIZE_CLASSES,
+  ACTION_SECONDARY_SIZE_CLASSES,
 } from './Action.constants'
 
 const props = withDefaults(defineProps<ActionProps>(), {
@@ -63,7 +64,7 @@ if (import.meta.dev) {
     :aria-label="ariaLabel"
     :class="[
       ACTION_BASE_CLASSES,
-      variant === 'primary' ? ACTION_PRIMARY_SIZE_CLASSES[size] : ACTION_SIZE_CLASSES[size],
+      variant === 'primary' ? ACTION_PRIMARY_SIZE_CLASSES[size] : variant === 'secondary' ? ACTION_SECONDARY_SIZE_CLASSES[size] : ACTION_SIZE_CLASSES[size],
       disabled ? ACTION_DISABLED_CLASSES[variant] : ACTION_VARIANT_CLASSES[variant],
     ]"
   >

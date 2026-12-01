@@ -1,4 +1,4 @@
-export type HeadingVariant = 'h1' | 'h2' | 'h3'
+export type HeadingVariant = 'h1' | 'h2' | 'h3' | 'custom'
 
 export interface HeadingProps {
   as?: 'h1' | 'h2' | 'h3'
