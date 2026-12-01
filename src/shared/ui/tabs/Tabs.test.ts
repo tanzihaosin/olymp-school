@@ -15,12 +15,9 @@ describe('Tabs', () => {
       },
     })
     const buttons = wrapper.findAll('button')
-    expect(buttons[0]?.attributes('aria-pressed')).toBe('true')
     await buttons[1]!.trigger('click')
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['mentors'])
     await wrapper.setProps({ modelValue: 'mentors' })
-    expect(buttons[1]?.attributes('aria-pressed')).toBe('true')
-    expect(buttons[0]?.attributes('aria-pressed')).toBe('false')
     await buttons[2]!.trigger('click')
     expect(buttons[2]?.element.disabled).toBe(true)
     expect(wrapper.emitted('update:modelValue')).toHaveLength(1)

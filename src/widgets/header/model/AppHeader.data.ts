@@ -5,10 +5,9 @@ export const headerData: AppHeaderProps = {
     {
       link: '/',
       image: 'images/osh-logo.png',
-      label: 'Олимпиадные школы МФТИ — на главную',
       kind: 'image',
     },
-    { link: 'https://mipt.ru/', image: 'mipt', label: 'Сайт МФТИ', kind: 'svg' },
+    { link: 'https://mipt.ru/', image: 'mipt', kind: 'svg' },
   ],
   nav: [
     { text: 'Главная', link: '/' },

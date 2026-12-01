@@ -13,7 +13,6 @@ const baseURL = useRuntimeConfig().app.baseURL
         v-for="logo in headerData.logos"
         :key="logo.link"
         :to="logo.link"
-        :aria-label="logo.label"
         variant="custom"
         size="custom"
       >
@@ -28,7 +27,7 @@ const baseURL = useRuntimeConfig().app.baseURL
     </div>
 
     <div class="hidden items-center gap-20 xl:flex">
-      <nav aria-label="Основная навигация">
+      <nav>
         <ul class="flex flex-wrap justify-center gap-x-10 gap-y-2 text-lg font-semibold">
           <li v-for="item in headerData.nav" :key="item.link">
             <UiAction
@@ -50,9 +49,6 @@ const baseURL = useRuntimeConfig().app.baseURL
       size="custom"
       icon="burger"
       icon-class="h-6 w-8"
-      aria-label="Открыть меню"
-      aria-controls="mobile-menu"
-      :aria-expanded="menuOpen"
       class="text-primary hover:text-primary-dark p-2 focus-visible:outline-offset-4 xl:hidden"
       @click="menuOpen = true"
     />

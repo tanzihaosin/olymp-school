@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onKeyStroke, useEventListener, useScrollLock } from '@vueuse/core'
+import { onKeyStroke, useScrollLock } from '@vueuse/core'
 import type { ModalProps } from './Modal.types'
 import { MODAL_BASE_CLASSES, MODAL_OVERLAY_CLASSES, MODAL_SIZE_CLASSES } from './Modal.constants'
 
@@ -13,9 +13,6 @@ const props = withDefaults(defineProps<ModalProps>(), {
 
 const open = defineModel<boolean>({ default: false })
 
-const titleId = useId()
-const dialogRef = ref<HTMLElement | null>(null)
-let previousFocus: HTMLElement | null = null
 
 const close = () => {
   if (props.closable) open.value = false
@@ -26,47 +23,11 @@ onKeyStroke('Escape', () => {
 })
 
 const isLocked = useScrollLock(import.meta.client ? document.documentElement : null)
-useEventListener(import.meta.client ? document : undefined, 'focusin', (event: FocusEvent) => {
-  if (open.value && dialogRef.value && event.target instanceof Node && !dialogRef.value.contains(event.target)) {
-    dialogRef.value.focus()
-  }
-})
 watch(open, (value) => (isLocked.value = value), { immediate: true })
 onBeforeUnmount(() => {
   isLocked.value = false
-  previousFocus?.focus()
 })
 
-watch(open, async (value) => {
-  if (!import.meta.client) return
-  if (value) {
-    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    await nextTick()
-    if (open.value) dialogRef.value?.focus()
-  } else {
-    previousFocus?.focus()
-    previousFocus = null
-  }
-}, { immediate: true })
-
-function trapFocus(event: KeyboardEvent) {
-  if (event.key !== 'Tab' || !dialogRef.value) return
-  const focusable = Array.from(dialogRef.value.querySelectorAll<HTMLElement>(
-    'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
-  )).filter(element => element.getClientRects().length > 0 && !element.closest('[inert]'))
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
-  if (!first || !last) {
-    event.preventDefault()
-    dialogRef.value.focus()
-  } else if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.value)) {
-    event.preventDefault()
-    last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
-  }
-}
 </script>
 
 <template>
@@ -84,27 +45,20 @@ function trapFocus(event: KeyboardEvent) {
         @click.self="close"
       >
         <div
-          ref="dialogRef"
-          role="dialog"
-          aria-modal="true"
-          :aria-labelledby="title ? titleId : undefined"
-          tabindex="-1"
           v-bind="$attrs"
           :class="appearance === 'bare' ? 'relative w-full max-w-[650px] outline-none' : [MODAL_BASE_CLASSES, MODAL_SIZE_CLASSES[size]]"
-          @keydown="trapFocus"
         >
           <header
             v-if="appearance !== 'bare' && (title || closable)"
             class="flex shrink-0 items-center justify-between gap-4 px-6 pt-6 pb-4"
           >
-            <UiHeading v-if="title" :id="titleId" as="h2" variant="h3" uppercase>{{ title }}</UiHeading>
+            <UiHeading v-if="title" as="h2" variant="h3" uppercase>{{ title }}</UiHeading>
             <UiAction
               v-if="closable"
               variant="custom"
               size="custom"
               icon="close"
               icon-class="size-5"
-              aria-label="Закрыть"
               class="-m-1 ml-auto size-8 shrink-0 rounded-md text-primary hover:text-primary/60"
               @click="close"
             />

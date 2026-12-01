@@ -33,17 +33,15 @@ describe('Checkbox.vue', () => {
       slots: { default: () => 'Согласие' },
     })
     expect(wrapper.text()).toContain('Обязательное поле')
-    expect(wrapper.find('input').attributes('aria-invalid')).toBe('true')
   })
 
   it('связывает подпись и ошибку с переданным id', async () => {
     const wrapper = await mountSuspended(Checkbox, {
-      attrs: { id: 'consent', 'aria-describedby': 'consent-help' },
+      attrs: { id: 'consent' },
       props: { error: true, errorMessage: 'Обязательное поле' },
       slots: { default: () => 'Согласие' },
     })
     expect(wrapper.get('label').attributes('for')).toBe('consent')
-    expect(wrapper.get('input').attributes('aria-describedby')).toBe('consent-help consent-error')
     expect(wrapper.get('#consent-error').text()).toBe('Обязательное поле')
   })
 })

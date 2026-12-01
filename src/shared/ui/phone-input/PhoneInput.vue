@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { PhoneValidity } from '~/shared/lib/phone-validity'
-import { describedBy } from '~/shared/lib/form-field'
 import { usePhoneInput } from './usePhoneInput'
 import 'intl-tel-input/styles'
 
@@ -30,15 +29,12 @@ const id = () => typeof attrs.id === 'string' ? attrs.id : generatedId
       :name="name"
       :disabled="disabled"
       :readonly="loading"
-      :aria-busy="loading || undefined"
-      :aria-invalid="error || undefined"
-      :aria-describedby="describedBy(attrs['aria-describedby'], error && errorMessage ? `${id()}-error` : undefined, fallback ? `${id()}-fallback` : undefined)"
       type="tel"
       autocomplete="tel"
       :class="['h-14 w-full rounded-[9px] border bg-transparent px-5 py-4 text-base font-light text-primary outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
     >
     <p v-if="error && errorMessage" :id="`${id()}-error`" class="text-error mt-1 text-xs">{{ errorMessage }}</p>
-    <p v-if="fallback" :id="`${id()}-fallback`" role="status" class="mt-1 text-xs">Не удалось загрузить выбор страны и полную проверку номера. Введите номер с кодом страны, например +7.</p>
+    <p v-if="fallback" :id="`${id()}-fallback`" class="mt-1 text-xs">Не удалось загрузить выбор страны и полную проверку номера. Введите номер с кодом страны, например +7.</p>
   </div>
 </template>
 

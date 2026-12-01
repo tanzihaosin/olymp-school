@@ -76,25 +76,23 @@ function updateState(event: Event) {
       :go-to="goTo"
     >
       <div v-if="navigation && pageCount > 1" class="mt-9 flex items-center justify-center gap-2 md:gap-7">
-        <UiAction variant="custom" size="custom" aria-label="Предыдущий слайд" :disabled="isBeginning" class="disabled:border-0 disabled:bg-transparent disabled:text-foreground disabled:opacity-25" @click="swiper.prev()">
+        <UiAction variant="custom" size="custom" :disabled="isBeginning" class="disabled:border-0 disabled:bg-transparent disabled:text-foreground disabled:opacity-25" @click="swiper.prev()">
           <UiSvg name="arrow-prev" class="size-9" />
         </UiAction>
-        <div class="flex items-center gap-0.5 md:gap-1" role="group" aria-label="Выбор слайда">
+        <div class="flex items-center gap-0.5 md:gap-1">
           <UiAction
             v-for="page in pageCount"
             :key="page"
             variant="custom"
             size="custom"
-            :aria-label="slideLabels[pageSlideIndex(page - 1)] || `Слайд ${pageSlideIndex(page - 1) + 1}`"
-            :aria-current="activePage === page - 1 ? 'true' : undefined"
             :class="{ 'hidden! md:inline-flex!': !visiblePages.includes(page - 1) }"
             class="size-8"
             @click="goToPage(page - 1)"
           >
-            <span aria-hidden="true" class="size-3 rounded-full" :class="activePage === page - 1 ? 'scale-125 bg-foreground' : 'bg-foreground/50'" />
+            <span class="size-3 rounded-full" :class="activePage === page - 1 ? 'scale-125 bg-foreground' : 'bg-foreground/50'" />
           </UiAction>
         </div>
-        <UiAction variant="custom" size="custom" aria-label="Следующий слайд" :disabled="isEnd" class="disabled:border-0 disabled:bg-transparent disabled:text-foreground disabled:opacity-25" @click="swiper.next()">
+        <UiAction variant="custom" size="custom" :disabled="isEnd" class="disabled:border-0 disabled:bg-transparent disabled:text-foreground disabled:opacity-25" @click="swiper.next()">
           <UiSvg name="arrow-next" class="size-9" />
         </UiAction>
       </div>

@@ -8,9 +8,9 @@ const image = (name: string) => `${baseURL}images/hero/${name}`
 
 <template>
   <section class="hero relative overflow-hidden rounded-b-3xl bg-primary text-white">
-    <NuxtPicture :src="image('main.png')" alt="" aria-hidden="true" class="absolute inset-0 hidden min-[850px]:block" :img-attrs="{ class: 'size-full object-cover object-top' }" />
-    <NuxtPicture :src="image('main_medium.png')" alt="" aria-hidden="true" class="absolute inset-0 hidden min-[680px]:block min-[850px]:hidden" :img-attrs="{ class: 'size-full object-cover object-top' }" />
-    <NuxtPicture :src="image('main_mob.png')" alt="" aria-hidden="true" class="absolute inset-0 min-[680px]:hidden" :img-attrs="{ class: 'size-full object-cover object-top' }" />
+    <NuxtPicture :src="image('main.png')" alt="" class="absolute inset-0 hidden min-[850px]:block" :img-attrs="{ class: 'size-full object-cover object-top' }" />
+    <NuxtPicture :src="image('main_medium.png')" alt="" class="absolute inset-0 hidden min-[680px]:block min-[850px]:hidden" :img-attrs="{ class: 'size-full object-cover object-top' }" />
+    <NuxtPicture :src="image('main_mob.png')" alt="" class="absolute inset-0 min-[680px]:hidden" :img-attrs="{ class: 'size-full object-cover object-top' }" />
     <div class="container relative py-10 md:pt-8 md:pb-60">
       <div class="mb-10 flex items-center gap-3 text-sm font-semibold md:mb-14 md:text-base">
         <UiText as="span" variant="custom">При поддержке</UiText>

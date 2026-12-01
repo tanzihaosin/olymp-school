@@ -48,20 +48,12 @@ const bindings = computed(() =>
     : { type: props.type, disabled: props.disabled },
 )
 
-if (import.meta.dev) {
-  watchEffect(() => {
-    if (props.icon && !props.ariaLabel) {
-      console.warn('[UiAction]: `ariaLabel` должен быть задан, если используется только иконка.')
-    }
-  })
-}
 </script>
 
 <template>
   <component
     :is="tag"
     v-bind="bindings"
-    :aria-label="ariaLabel"
     :class="[
       ACTION_BASE_CLASSES,
       variant === 'primary' ? ACTION_PRIMARY_SIZE_CLASSES[size] : variant === 'secondary' ? ACTION_SECONDARY_SIZE_CLASSES[size] : ACTION_SIZE_CLASSES[size],

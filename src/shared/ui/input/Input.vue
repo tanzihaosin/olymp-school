@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { describedBy } from '~/shared/lib/form-field'
 import type { InputProps } from './Input.types'
 
 defineOptions({ inheritAttrs: false })
@@ -21,8 +20,6 @@ const fieldClasses = 'w-full rounded-[9px] border bg-transparent px-5 py-4 text-
       :type="type"
       :placeholder="placeholder"
       :disabled="disabled"
-      :aria-invalid="error ? 'true' : undefined"
-      :aria-describedby="describedBy(attrs['aria-describedby'], error ? `${inputId()}-error` : hint ? `${inputId()}-hint` : undefined)"
       :class="[fieldClasses, 'h-14', error ? 'border-error focus:border-error' : 'border-foreground-muted']"
     >
     <p v-if="error" :id="`${inputId()}-error`" class="text-error mt-1 text-xs">{{ error }}</p>

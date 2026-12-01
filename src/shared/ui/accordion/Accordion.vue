@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { AccordionProps } from './Accordion.types'
 
-const contentId = useId()
-
 withDefaults(defineProps<AccordionProps>(), {
   variant: 'item',
   icon: 'arrow-down',
@@ -20,11 +18,9 @@ function onToggle() {
 <template>
   <div :class="{ 'border-t border-stroke': variant === 'item' }">
     <button
-      :aria-controls="contentId"
       type="button"
       class="flex w-full cursor-pointer items-start gap-4 py-4 text-left text-foreground transition-colors hover:text-foreground-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:cursor-not-allowed disabled:opacity-40 md:items-center"
       :class="variant === 'item' ? 'px-5 md:py-6' : ''"
-      :aria-expanded="isOpen"
       :disabled="disabled"
       @click="onToggle"
     >
@@ -49,10 +45,8 @@ function onToggle() {
     </button>
 
     <div
-      :id="contentId"
       class="grid transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none"
       :class="isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
-      :aria-hidden="!isOpen"
       :inert="!isOpen || undefined"
     >
       <div class="overflow-hidden">

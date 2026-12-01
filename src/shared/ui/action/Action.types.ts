@@ -12,7 +12,6 @@ export interface ActionProps {
   rel?: string
   activeClass?: string
   exactActiveClass?: string
-  ariaLabel?: string
   icon?: string
   preIcon?: string
   postIcon?: string
