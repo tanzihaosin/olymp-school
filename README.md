@@ -85,3 +85,7 @@ In the repository settings, set **Pages → Build and deployment → Source** to
 The source follows the FSD structure used by hsse: `src/app` contains the Nuxt entry point, routes, layouts and global styles; shared UI belongs in `src/shared/ui`. Add FSD layers such as `pages`, `widgets`, `features` and `entities` under `src` as needed.
 
 Run `npm run lint`, `npm run lint:fsd`, `npm run typecheck`, `npm test` and `npm run test:e2e` to check the project. Unit tests go in `src` as `*.test.ts`; end-to-end tests go in `tests/e2e` (install a browser first with `npx playwright install chromium`).
+
+## Яндекс Карты
+
+Чтобы отключить рекламу на встроенной карте, задайте `NUXT_PUBLIC_YANDEX_MAPS_API_KEY` — ключ JavaScript API с подключённым тарифом «Базовый (без рекламы)». Для GitHub Pages укажите его в переменной репозитория GitHub Actions с тем же именем и выполните повторный деплой. В настройках ключа разрешите домены сайта и локальной разработки. Ключ используется браузером и доступен посетителям.
