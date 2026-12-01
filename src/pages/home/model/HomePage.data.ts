@@ -4,6 +4,7 @@ import type { FounderQuoteProps } from '~/widgets/home/founder-quote'
 import type { AboutSchoolProps } from '~/widgets/home/about-school'
 import type { SchoolStatisticsProps } from '~/widgets/home/school-statistics'
 import type { AtmosphereProps } from '~/widgets/home/atmosphere'
+import type { DirectionsProps } from '~/widgets/home/directions'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -92,6 +93,30 @@ export const data = {
       { image: '/images/atmosphere/students.png', items: ['Комфортное проживание в гостевом общежитии на кампусе', '5-разовое питание', 'Безопасность'].map(typograf) },
     ],
   },
+  directions: {
+    title: typograf('Предметы и направления'),
+    description: typograf('Наш фокус — результат. Мы работаем с преподавателями, чьи ученики получают дипломы всероссийских олимпиад.'),
+    olympiads: {
+      main: typograf('ВсОШ'), group: typograf('РСОШ'),
+      groupItems: ['МОШ', 'Физтех', 'Технокубок'].map(typograf),
+      other: ['олимпиада им. Леонарда Эйлера', 'олимпиада им. М. Келдыша', 'олимпиада им. Дж. Кл. Максвелла'].map(typograf),
+    },
+    profi: {
+      paragraphs: [
+        '* «ПРОФИ» — это группа для победителей и призёров регионального и заключительного этапов ВсОШ и перечневых олимпиад. Акцент делается на решении задач высокой сложности для точечной подготовки к заключительному этапу.',
+        '🚀 Для победителей и призёров заключительного этапа ВсОШ предусмотрена отдельная группа Профи+ при условии набора.',
+      ].map(typograf),
+      image: '/images/directions/profi.png',
+    },
+    backgroundImage: '/images/directions/background.png',
+    actionText: typograf('Подробнее'),
+    items: [
+      { title: typograf('Информатика'), levels: ['Основной', 'Профи'].map(typograf), description: typograf('Погружение в олимпиадное программирование. Упор на алгоритмы, структуры данных и тактику решения задач, соответствующих уровню от регионального до заключительного этапа ВсОШ и Открытой олимпиады школьников'), link: 'https://edu.mipt.ru/olymp-school/informatics/', person: { name: typograf('Кондаков С. В.'), role: typograf('методист'), image: '/images/directions/informatics.png' } },
+      { title: typograf('Информационная безопасность'), levels: ['Основной'].map(typograf), description: typograf('Практический курс, который знакомит с основами защиты информации в современном цифровом мире. Изучаем принципы криптографии, сетевую безопасность, работу в Linux и анализ уязвимостей. Отдельное внимание уделяется проектной деятельности — подготовке собственных исследований для участия в олимпиадах и конкурсах.'), link: 'https://edu.mipt.ru/olymp-school/cybersecurity/', person: { name: typograf('Подлесных Д. А.'), role: typograf('методист'), image: '/images/directions/cybersecurity.png' } },
+      { title: typograf('Физика'), levels: ['Основной', 'Профи'].map(typograf), description: typograf('Программа для углубленной олимпиадной подготовки. Разбираем олимпиадные приемы и учимся решать задачи уровня муниципального и регионального этапа ВсОШ'), link: 'https://edu.mipt.ru/olymp-school/physics/', person: { name: typograf('Колдунов Л. М.'), role: typograf('методист'), image: '/images/directions/physics.png' } },
+      { title: typograf('Математика'), levels: ['Основной', 'Профи'].map(typograf), description: typograf('Учим видеть нестандартные подходы и осваивать методы решения задач, выходящих за рамки школьной программы, с акцентом на задания регионального этапа ВсОШ и перечневых олимпиад'), link: 'https://edu.mipt.ru/olymp-school/math/', person: { name: typograf('Дениско В. В.'), role: typograf('методист'), image: '/images/directions/math.png' } },
+    ],
+  },
 } satisfies {
   marquee: string[]
   hero: HeroSectionProps
@@ -100,4 +125,5 @@ export const data = {
   aboutSchool: AboutSchoolProps
   schoolStatistics: SchoolStatisticsProps
   atmosphere: AtmosphereProps
+  directions: DirectionsProps
 }

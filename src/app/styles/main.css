@@ -1,12 +1,6 @@
 @import 'tailwindcss';
 
-@font-face {
-  font-family: 'NauryzRedKeds';
-  src: url('../assets/fonts/nauryzredkeds.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
+@import './fonts.css';
 
 @theme {
   --font-sans: 'Nunito Sans', sans-serif;
@@ -17,6 +11,7 @@
   --default-line-height: 1.5;
 
   --color-primary: #aa5ed6;
+  --color-primary-accent: #b468e0;
   --color-primary-light: #ead9f9;
   --color-primary-dark: #882abf;
   --color-primary-lighter: #b745cf9c;
@@ -25,6 +20,8 @@
   --color-stroke: #4a4a4a;
   --color-blue: #2569e8;
   --color-orange: #ff5b16;
+  --color-profi-start: #ff9100;
+  --color-profi-end: #ffb82b;
   --color-error: #f00;
 }
 
