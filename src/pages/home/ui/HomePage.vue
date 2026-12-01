@@ -1,3 +1,3 @@
 <template>
-  <div>Homr Page</div>
+  <div class="container">Home Page</div>
 </template>
