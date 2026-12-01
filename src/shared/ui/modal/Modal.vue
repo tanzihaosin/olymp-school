@@ -8,6 +8,7 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<ModalProps>(), {
   size: 'md',
   closable: true,
+  appearance: 'default',
 })
 
 const open = defineModel<boolean>({ default: false })
@@ -78,7 +79,7 @@ function trapFocus(event: KeyboardEvent) {
     >
       <div
         v-if="open"
-        :class="[MODAL_OVERLAY_CLASSES, size === 'full' ? 'p-0' : 'p-4']"
+        :class="[MODAL_OVERLAY_CLASSES, size === 'full' ? 'p-0' : 'p-4', appearance === 'bare' && 'bg-black/70!']"
         data-testid="modal-overlay"
         @click.self="close"
       >
@@ -89,11 +90,11 @@ function trapFocus(event: KeyboardEvent) {
           :aria-labelledby="title ? titleId : undefined"
           tabindex="-1"
           v-bind="$attrs"
-          :class="[MODAL_BASE_CLASSES, MODAL_SIZE_CLASSES[size]]"
+          :class="appearance === 'bare' ? 'relative w-full max-w-[650px] outline-none' : [MODAL_BASE_CLASSES, MODAL_SIZE_CLASSES[size]]"
           @keydown="trapFocus"
         >
           <header
-            v-if="title || closable"
+            v-if="appearance !== 'bare' && (title || closable)"
             class="flex shrink-0 items-center justify-between gap-4 px-6 pt-6 pb-4"
           >
             <UiHeading v-if="title" :id="titleId" as="h2" variant="h3" uppercase>{{ title }}</UiHeading>
@@ -109,7 +110,7 @@ function trapFocus(event: KeyboardEvent) {
             />
           </header>
 
-          <div class="min-h-0 flex-1 overflow-y-auto px-6 pb-6" :class="{ 'pt-6': !title && !closable }">
+          <div :class="appearance === 'bare' ? '' : ['min-h-0 flex-1 overflow-y-auto px-6 pb-6', { 'pt-6': !title && !closable }]">
             <slot />
           </div>
 

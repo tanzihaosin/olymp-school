@@ -61,12 +61,14 @@ function updateState(event: Event) {
 <template>
   <ClientOnly>
     <slot name="before" :active-index="activeIndex" :go-to="goTo" />
-    <swiper-container ref="containerRef" :init="false" @swiperinit="updateState" @swiperslidechange="updateState" @swipersnapindexchange="updateState" @swiperslidesupdated="updateState">
+    <swiper-container ref="containerRef" :init="false" @swiperinit="updateState" @swiperslidechange="updateState" @swipersnapindexchange="updateState" @swiperslidesupdated="updateState" @swiperresize="updateState">
       <slot />
     </swiper-container>
     <slot
       name="controls"
       :active-index="activeIndex"
+      :active-page="activePage"
+      :page-count="pageCount"
       :is-beginning="isBeginning"
       :is-end="isEnd"
       :previous="swiper.prev"

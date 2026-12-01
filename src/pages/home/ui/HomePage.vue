@@ -1,6 +1,7 @@
 ﻿<script setup lang="ts">
 import { data } from '../model/HomePage.data'
 import { HeroSection } from '~/widgets/home/hero-section'
+import { Stories } from '~/widgets/home/stories'
 </script>
 
 <template>
@@ -11,5 +12,6 @@ import { HeroSection } from '~/widgets/home/hero-section'
       </span>
     </UiMarquee>
     <HeroSection v-bind="data.hero" />
+    <Stories v-bind="data.stories" />
   </div>
 </template>
