@@ -3,11 +3,20 @@ import { phoneValidityError, type PhoneValidity } from '~/shared/lib/phone-valid
 import type { ContactFormProps } from '../model/ContactForm.types'
 import { contactFormData } from '../model/ContactForm.data'
 
-withDefaults(defineProps<ContactFormProps>(), {
+const props = withDefaults(defineProps<ContactFormProps>(), {
   title: contactFormData.title,
   image: contactFormData.image,
   privacyUrl: contactFormData.privacyUrl,
   submissionSucceeded: false,
+  placeholders: () => contactFormData.placeholders,
+  consentPrefix: contactFormData.consentPrefix,
+  consentLink: contactFormData.consentLink,
+  submit: contactFormData.submit,
+  unavailable: contactFormData.unavailable,
+  success: contactFormData.success,
+  required: contactFormData.required,
+  invalidEmail: contactFormData.invalidEmail,
+  consentError: contactFormData.consentError,
 })
 
 const form = reactive({ name: '', phone: '', email: '', question: '', consent: false })
@@ -15,18 +24,18 @@ const touched = reactive({ name: false, phone: false, email: false, question: fa
 const phoneValidity = ref<PhoneValidity>('empty')
 const message = ref('')
 const errors = computed(() => ({
-  name: !form.name.trim() ? contactFormData.required : '',
+  name: !form.name.trim() ? props.required : '',
   phone: phoneValidityError(phoneValidity.value),
-  email: !form.email.trim() ? contactFormData.required : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? contactFormData.invalidEmail : '',
-  question: !form.question.trim() ? contactFormData.required : '',
-  consent: !form.consent ? contactFormData.consentError : '',
+  email: !form.email.trim() ? props.required : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? props.invalidEmail : '',
+  question: !form.question.trim() ? props.required : '',
+  consent: !form.consent ? props.consentError : '',
 }))
 
-function submit() {
+function handleSubmit() {
   message.value = ''
   Object.assign(touched, { name: true, phone: true, email: true, question: true, consent: true })
   if (Object.values(errors.value).some(Boolean)) return
-  message.value = contactFormData.unavailable
+  message.value = props.unavailable
 }
 </script>
 
@@ -35,20 +44,20 @@ function submit() {
     <div class="container relative pt-10 pb-[270px] sm:py-18 lg:pt-[90px]">
       <div class="relative z-10 space-y-5 sm:space-y-8">
         <UiHeading as="h2" variant="custom" class="max-w-[674px] text-3xl leading-tight font-bold md:text-4xl">{{ title }}</UiHeading>
-        <form v-if="!submissionSucceeded" novalidate class="flex flex-col gap-4 [&_.text-error]:font-semibold [&_.text-error]:text-white sm:max-w-[55.6%]" @submit.prevent="submit">
+        <form v-if="!submissionSucceeded" novalidate class="flex flex-col gap-4 [&_.text-error]:font-semibold [&_.text-error]:text-white sm:max-w-[55.6%]" @submit.prevent="handleSubmit">
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2 min-[850px]:grid-cols-[239px_1fr]">
-            <UiInput v-model="form.name" :placeholder="contactFormData.placeholders.name" name="firstName" autocomplete="given-name" :error="touched.name ? errors.name : ''" @blur="touched.name = true" />
+            <UiInput v-model="form.name" :placeholder="placeholders.name" name="firstName" autocomplete="given-name" :error="touched.name ? errors.name : ''" @blur="touched.name = true" />
             <UiPhoneInput v-model="form.phone" label="" name="tel" :error="touched.phone && !!errors.phone" :error-message="errors.phone" @blur="touched.phone = true" @validity="phoneValidity = $event" />
-            <UiInput v-model="form.email" :placeholder="contactFormData.placeholders.email" type="email" name="email" autocomplete="email" :error="touched.email ? errors.email : ''" @blur="touched.email = true" />
-            <UiTextarea v-model="form.question" :placeholder="contactFormData.placeholders.question" name="question" :error="touched.question ? errors.question : ''" @blur="touched.question = true" />
+            <UiInput v-model="form.email" :placeholder="placeholders.email" type="email" name="email" autocomplete="email" :error="touched.email ? errors.email : ''" @blur="touched.email = true" />
+            <UiTextarea v-model="form.question" :placeholder="placeholders.question" name="question" :error="touched.question ? errors.question : ''" @blur="touched.question = true" />
           </div>
           <UiCheckbox v-model="form.consent" name="agreement" :error="touched.consent && !!errors.consent" :error-message="errors.consent" @blur="touched.consent = true">
-            {{ contactFormData.consentPrefix }} <UiAction :to="privacyUrl" target="_blank" variant="link" size="custom" class="inline! underline transition-colors hover:text-primary-light">{{ contactFormData.consentLink }}</UiAction>
+            {{ consentPrefix }} <UiAction :to="privacyUrl" target="_blank" variant="link" size="custom" class="inline! underline transition-colors hover:text-primary-light">{{ consentLink }}</UiAction>
           </UiCheckbox>
-          <UiAction type="submit" variant="secondary" class="self-start max-[500px]:w-full">{{ contactFormData.submit }}</UiAction>
+          <UiAction type="submit" variant="secondary" class="self-start max-[500px]:w-full">{{ submit }}</UiAction>
           <UiText v-if="message" variant="custom">{{ message }}</UiText>
         </form>
-        <UiHeading v-else as="h3" variant="custom" class="text-2xl font-bold">{{ contactFormData.success }}</UiHeading>
+        <UiHeading v-else as="h3" variant="custom" class="text-2xl font-bold">{{ success }}</UiHeading>
       </div>
       <NuxtPicture :src="image" class="pointer-events-none absolute right-0 bottom-0 block h-[80%] w-auto pt-10 max-sm:right-auto max-sm:left-1/2 max-sm:-translate-x-1/2 max-[1000px]:h-auto max-[1000px]:max-w-[260px]" :img-attrs="{ class: 'h-full w-auto max-[1000px]:h-auto max-[1000px]:w-full' }" />
     </div>

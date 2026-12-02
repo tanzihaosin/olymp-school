@@ -1,8 +1,17 @@
 ﻿<script setup lang="ts">
 import { contactsData } from '../model/Contacts.data'
+import type { ContactsProps } from '../model/Contacts.types'
 import ContactsMap from './ContactsMap.vue'
 
-const { title, phone, email, address, socialLinks, map, reviewsUrl } = contactsData
+withDefaults(defineProps<Partial<ContactsProps>>(), {
+  title: contactsData.title,
+  phone: () => contactsData.phone,
+  email: () => contactsData.email,
+  address: contactsData.address,
+  socialLinks: () => contactsData.socialLinks,
+  map: () => contactsData.map,
+  reviewsUrl: contactsData.reviewsUrl,
+})
 </script>
 
 <template>

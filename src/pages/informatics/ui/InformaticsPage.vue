@@ -8,6 +8,8 @@ import { DailySchedule } from '~/widgets/daily-schedule'
 import { Price } from '~/widgets/price'
 import { ParticipationSteps } from '~/widgets/participation-steps'
 import { Faq } from '~/widgets/faq'
+import { Contacts } from '~/widgets/contacts'
+import { ContactForm } from '~/widgets/contact-form'
 import { data } from '../model/InformaticsPage.data'
 </script>
 
@@ -22,5 +24,7 @@ import { data } from '../model/InformaticsPage.data'
     <Price v-bind="data.price" />
     <ParticipationSteps v-bind="data.participationSteps" />
     <Faq />
+    <Contacts />
+    <ContactForm />
   </div>
 </template>
