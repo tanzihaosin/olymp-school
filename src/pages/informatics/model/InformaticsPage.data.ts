@@ -1,6 +1,8 @@
 import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
+import type { StudyProgramProps } from '~/widgets/study-program'
+import type { SessionFormatProps } from '~/widgets/session-format'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -41,4 +43,25 @@ export const data = {
       ].map(typograf),
     },
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps }
+  studyProgram: {
+    title: typograf('Учебная программа'),
+    description: typograf('Это проект программы, которая будет корректироваться под уровень группы.'),
+    program: {
+      slides: [{
+        groups: [{
+          title: typograf('9–11 классы'),
+          topics: ['Задача о рюкзаке. Динамика на подпоследовательностях', 'ТЧ, Хеширование', 'Префсуммы, sparse table', 'ДО', 'СНМ, Миност'].map(typograf),
+        }],
+      }],
+    },
+  },
+  sessionFormat: {
+    title: typograf('Как проходят?'),
+    duration: typograf('9'),
+    durationLabel: typograf('дней'),
+    format: typograf('ОЧНО'),
+    description: typograf('На кампусе МФТИ — интенсивная подготовка и максимальное погружение в студенческую атмосферу Физтеха'),
+    features: ['Ключевые олимпиадные темы', 'Дорешки', '2 тренировочные олимпиады', 'Комфортное общежитие', '5-разовое питание', 'Безопасность', 'Спортивные мероприятия', 'Развлекательные мероприятия'].map(typograf),
+    images: Array.from({ length: 9 }, (_, index) => `/images/session-format/${index + 1}.png`),
+  },
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, sessionFormat: SessionFormatProps }
