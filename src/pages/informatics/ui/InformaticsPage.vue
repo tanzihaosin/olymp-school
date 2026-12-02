@@ -4,6 +4,9 @@ import { SeasonBanner } from '~/widgets/season-banner'
 import { SubjectBenefits } from '~/widgets/subject-benefits'
 import { StudyProgram } from '~/widgets/study-program'
 import { SessionFormat } from '~/widgets/session-format'
+import { DailySchedule } from '~/widgets/daily-schedule'
+import { Price } from '~/widgets/price'
+import { ParticipationSteps } from '~/widgets/participation-steps'
 import { data } from '../model/InformaticsPage.data'
 </script>
 
@@ -14,5 +17,8 @@ import { data } from '../model/InformaticsPage.data'
     <SubjectBenefits v-bind="data.benefits" />
     <StudyProgram v-bind="data.studyProgram" />
     <SessionFormat v-bind="data.sessionFormat" />
+    <DailySchedule v-bind="data.dailySchedule" />
+    <Price v-bind="data.price" />
+    <ParticipationSteps v-bind="data.participationSteps" />
   </div>
 </template>
