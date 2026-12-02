@@ -3,5 +3,5 @@ export interface DailyScheduleProps {
   description: string
   image: string
   mobileImage: string
-  action?: { text: string, link: string }
+  action?: { text: string, link?: string }
 }

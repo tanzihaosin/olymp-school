@@ -1,0 +1,39 @@
+- generic [active]:
+  - text:             
+  - generic [ref=f43e1]:
+    - generic [ref=f43e2]:
+      - img "email-icon" [ref=f43e4]
+      - paragraph [ref=f43e5]: На example@mail.com отправлено письмо. Перейди по ссылке в письме, чтобы подтвердить свой email.
+      - generic [ref=f43e6] [cursor=pointer]: Письмо не пришло, отправить ещё раз!
+    - button "" [ref=f43e7] [cursor=pointer]
+  - generic [ref=f43e9]:
+    - generic [ref=f43e10]:
+      - img "email-icon" [ref=f43e12]
+      - paragraph [ref=f43e13]: Похоже, соцсети не предоставили нам твой email =(
+      - generic [ref=f43e14] [cursor=pointer]: Указать!
+    - button "" [ref=f43e15] [cursor=pointer]
+  - text:     
+  - generic [ref=f43e17]:
+    - generic [ref=f43e19]:
+      - link "Скриншотер" [ref=f43e20] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f43e21]:
+        - generic:
+          - text:  
+          - link:
+            - /url: https://skrinshoter.ru/s/021226/TcCvzo8y.jpg?download=1&name=Скриншот-02-12-2026 09:45:52.jpg
+            - text: 
+          - text: 
+        - generic [ref=f43e22] [cursor=pointer]: Войти
+        - text:      
+    - generic [ref=f43e24]:
+      - img "screenshot" [ref=f43e25]
+      - generic [ref=f43e26]:
+        - paragraph [ref=f43e27]: olymp-school – SubjectHero.vue [olymp-school]
+        - paragraph [ref=f43e28]: "Загружен: 02.12.2026, 12:45"
+        - generic [ref=f43e29]:
+          - button "" [ref=f43e30] [cursor=pointer]
+          - text: 
+      - text:   
+    - generic [ref=f43e32]:
+      - paragraph

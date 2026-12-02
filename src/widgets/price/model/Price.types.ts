@@ -11,5 +11,5 @@ export interface PriceProps {
   included: { text: string, highlighted?: boolean }[]
   description: string
   benefits?: PriceBenefit[]
-  action?: { text: string, link: string }
+  action?: { text: string, link?: string }
 }

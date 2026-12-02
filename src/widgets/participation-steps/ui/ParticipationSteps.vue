@@ -3,6 +3,7 @@ import type { ParticipationStepsProps } from '../model/ParticipationSteps.types'
 import ParticipationStepCard from './ParticipationStepCard.vue'
 
 defineProps<ParticipationStepsProps>()
+const emit = defineEmits<{ action: [] }>()
 </script>
 
 <template>
@@ -12,7 +13,7 @@ defineProps<ParticipationStepsProps>()
       <ParticipationStepCard v-for="(step, index) in steps" :key="index" v-bind="step" :number="index + 1" :class="step.variant === 'fourth' ? 'md:col-span-2' : ''" />
     </div>
     <div v-if="action" class="mt-12 flex justify-center md:justify-start">
-      <UiAction :to="action.link" variant="secondary">{{ action.text }}</UiAction>
+      <UiAction :to="action.link" variant="secondary" @click="!action.link && emit('action')">{{ action.text }}</UiAction>
     </div>
   </section>
 </template>

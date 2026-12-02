@@ -2,6 +2,7 @@
 import type { SeasonBannerProps } from '../model/SeasonBanner.types'
 
 defineProps<SeasonBannerProps>()
+const emit = defineEmits<{ action: [] }>()
 </script>
 
 <template>
@@ -13,7 +14,7 @@ defineProps<SeasonBannerProps>()
         <div class="mt-6 flex flex-wrap justify-center gap-3 lg:mt-10">
           <UiText v-for="detail in details" :key="detail" as="span" variant="custom" class="rounded-2xl border border-white px-5 py-2.5 text-sm font-semibold uppercase sm:text-base">{{ detail }}</UiText>
         </div>
-        <UiAction :to="action.link" variant="custom" size="custom" class="mt-6 h-12.5 w-full rounded-full bg-linear-to-t from-winter-light to-white text-lg font-semibold text-winter hover:opacity-90 sm:text-xl lg:mt-14">{{ action.text }}</UiAction>
+        <UiAction :to="action.link" variant="custom" size="custom" class="mt-6 h-12.5 w-full rounded-full bg-linear-to-t from-winter-light to-white text-lg font-semibold text-winter hover:opacity-90 sm:text-xl lg:mt-14" @click="!action.link && emit('action')">{{ action.text }}</UiAction>
       </div>
       <div class="pointer-events-none absolute inset-0 hidden lg:block">
         <UiSvg name="winter-orbit" class="absolute top-[18%] left-[62%] w-[42%]" />

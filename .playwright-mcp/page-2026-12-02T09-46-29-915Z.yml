@@ -1,0 +1,24 @@
+- generic [active]:
+  - text:             
+  - generic [ref=f46e1]:
+    - generic [ref=f46e2]:
+      - img "email-icon" [ref=f46e4]
+      - paragraph [ref=f46e5]: На example@mail.com отправлено письмо. Перейди по ссылке в письме, чтобы подтвердить свой email.
+      - generic [ref=f46e6] [cursor=pointer]: Письмо не пришло, отправить ещё раз!
+    - button "" [ref=f46e7] [cursor=pointer]
+  - generic [ref=f46e9]:
+    - generic [ref=f46e10]:
+      - img "email-icon" [ref=f46e12]
+      - paragraph [ref=f46e13]: Похоже, соцсети не предоставили нам твой email =(
+      - generic [ref=f46e14] [cursor=pointer]: Указать!
+    - button "" [ref=f46e15] [cursor=pointer]
+  - text:     
+  - generic [ref=f46e17]:
+    - generic [ref=f46e19]:
+      - link "Скриншотер" [ref=f46e20] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f46e21]:
+        - generic [ref=f46e22] [cursor=pointer]: Войти
+        - text:      
+    - generic [ref=f46e26]:
+      - paragraph

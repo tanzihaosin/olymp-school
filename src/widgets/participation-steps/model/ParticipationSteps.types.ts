@@ -8,5 +8,5 @@ export interface ParticipationStep {
 export interface ParticipationStepsProps {
   title: string
   steps: ParticipationStep[]
-  action?: { text: string, link: string }
+  action?: { text: string, link?: string }
 }

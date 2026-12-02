@@ -3,6 +3,7 @@ import type { PriceProps } from '../model/Price.types'
 import PriceBenefitCard from './PriceBenefitCard.vue'
 
 defineProps<PriceProps>()
+const emit = defineEmits<{ action: [] }>()
 const sliderOptions = { slidesPerView: 'auto' as const, spaceBetween: 24 }
 </script>
 
@@ -32,6 +33,6 @@ const sliderOptions = { slidesPerView: 'auto' as const, spaceBetween: 24 }
         </template>
       </UiSwiper>
     </div>
-    <div v-if="action" class="mt-9 flex justify-center"><UiAction :to="action.link" variant="secondary" class="max-w-[260px] text-center">{{ action.text }}</UiAction></div>
+    <div v-if="action" class="mt-9 flex justify-center"><UiAction :to="action.link" variant="secondary" class="max-w-[260px] text-center" @click="!action.link && emit('action')">{{ action.text }}</UiAction></div>
   </section>
 </template>

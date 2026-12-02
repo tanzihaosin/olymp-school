@@ -2,6 +2,7 @@
 import type { DailyScheduleProps } from '../model/DailySchedule.types'
 
 defineProps<DailyScheduleProps>()
+const emit = defineEmits<{ action: [] }>()
 </script>
 
 <template>
@@ -13,7 +14,7 @@ defineProps<DailyScheduleProps>()
       <NuxtImg :src="image" alt="" class="hidden w-full md:block" />
     </div>
     <div v-if="action" class="mt-10 flex justify-center md:justify-start">
-      <UiAction :to="action.link" variant="secondary" class="max-w-65 text-center">{{ action.text }}</UiAction>
+      <UiAction :to="action.link" variant="secondary" class="max-w-65 text-center" @click="!action.link && emit('action')">{{ action.text }}</UiAction>
     </div>
   </section>
 </template>

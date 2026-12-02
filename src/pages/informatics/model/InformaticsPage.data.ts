@@ -2,10 +2,12 @@ import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
 import type { StudyProgramProps } from '~/widgets/study-program'
+import type { ProfiProgramProps } from '~/widgets/profi-program'
 import type { SessionFormatProps } from '~/widgets/session-format'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
 import type { PriceProps } from '~/widgets/price'
 import type { ParticipationStepsProps } from '~/widgets/participation-steps'
+import type { SubjectApplicationProps } from '~/widgets/subject-application'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -20,7 +22,7 @@ export const data = {
     title: typograf('Зимние смены'),
     year: '2027',
     details: ['4–12 января', '9–11 классы'].map(typograf),
-    action: { text: typograf('Подать заявку'), link: 'https://edu.mipt.ru/member/' },
+    action: { text: typograf('Подать заявку') },
     photos: ['/images/winter-session/photo-1.jpg', '/images/winter-session/photo-3.jpg', '/images/winter-session/photo-2.jpg'],
     decoration: '/images/winter-session/maple-leaf.png',
   },
@@ -58,6 +60,21 @@ export const data = {
       }],
     },
   },
+  profiProgram: {
+    title: typograf('Программа ПРОФИ'),
+    paragraphs: [
+      'Если ты обладатель диплома призёра или победителя заключительного или регионального этапов ВсОШ и РСОШ I и II уровня — приглашаем в группы «ПРОФИ».',
+      'Решение задач высочайшей сложности для подготовки к заключительным этапам. Преподают здесь наставники-методисты — сами победители олимпиад, которые знают все тонкости финальной подготовки.',
+      'Это проект программы, которая будет корректироваться под уровень группы.',
+    ].map(typograf),
+    notice: {
+      text: typograf('Для подтверждения необходимо загрузить диплом'),
+      image: '/images/profi-program/lamp.png',
+      action: { text: typograf('В личный кабинет'), link: 'https://edu.mipt.ru/member/' },
+    },
+    program: { slides: [{ groups: [{ title: typograf('Все классы'), topics: ['Динамика на подотрезках. На подмножествах', 'Ахо-Корасик', 'Алгоритм МО', '2D-ДО, ДД, Merge-Tree', 'LCA, LA. 2-SAT'].map(typograf) }] }] },
+    action: { text: typograf('Зарегистрироваться') },
+  },
   sessionFormat: {
     title: typograf('Как проходят?'),
     duration: typograf('9'),
@@ -72,7 +89,7 @@ export const data = {
     description: typograf('В короткие учебные дни и дни написания олимпиад расписание меняется.'),
     image: '/images/daily-schedule/timeline.png',
     mobileImage: '/images/daily-schedule/timeline_mob.png',
-    action: { text: typograf('Зарегистрироваться'), link: 'https://edu.mipt.ru/member/' },
+    action: { text: typograf('Зарегистрироваться') },
   },
   price: {
     title: typograf('Стоимость'),
@@ -92,7 +109,7 @@ export const data = {
       { icon: 'price-family', title: typograf('нас много'), discount: typograf('от 10 до 30%'), description: typograf('Дети из многодетных семей') },
       { icon: 'price-school', title: typograf('учусь в ЗФТШ'), discount: typograf('10%'), description: typograf('Учащиеся в ЗФТШ МФТИ') },
     ],
-    action: { text: typograf('Зарегистрироваться'), link: 'https://edu.mipt.ru/member/' },
+    action: { text: typograf('Зарегистрироваться') },
   },
   participationSteps: {
     title: typograf('Как стать участником'),
@@ -103,6 +120,23 @@ export const data = {
       { title: typograf('Собрать документы для участия в смене'), description: typograf('паспорт (или свидетельство о рождении), медицинская справка 079/у, справка об эпидемиологическом окружении (срок действия справки составляет 3 дня), полис ОМС и согласие родителей'), image: '/images/participation-steps/Group-2.png', variant: 'fourth' },
       { title: typograf('Начать обучение на смене'), image: '/images/participation-steps/Group-6.png', variant: 'fifth' },
     ],
-    action: { text: typograf('Зарегистрироваться'), link: 'https://edu.mipt.ru/member/' },
+    action: { text: typograf('Зарегистрироваться') },
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, sessionFormat: SessionFormatProps, dailySchedule: DailyScheduleProps, price: PriceProps, participationSteps: ParticipationStepsProps }
+  application: {
+    lastNamePlaceholder: typograf('Фамилия'),
+    firstNamePlaceholder: typograf('Имя'),
+    emailPlaceholder: typograf('Email'),
+    sessionOptions: [{ value: 'winter-2027', label: typograf('Зимняя Олимпиадная школа МФТИ 2027'), description: typograf('4 января–12 января') }],
+    subjectOptions: [{ value: 'informatics', label: typograf('Информатика') }],
+    gradeOptions: [7, 8, 9, 10, 11].map(grade => ({ value: String(grade), label: typograf(`${grade} класс`) })),
+    gradePlaceholder: typograf('Укажите класс, в котором вы обучаетесь'),
+    consentPrefix: typograf('Я даю'),
+    consentLink: typograf('согласие на обработку моих персональных данных'),
+    privacyUrl: '/files/Политика обработки персональных данных МФТИ.pdf',
+    submitText: typograf('Отправить'),
+    requiredMessage: typograf('Это обязательное поле'),
+    emailError: typograf('Введите корректный адрес почты'),
+    consentError: typograf('Необходимо ваше согласие'),
+    unavailableMessage: typograf('Отправка заявки пока недоступна.'),
+  },
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, sessionFormat: SessionFormatProps, dailySchedule: DailyScheduleProps, price: PriceProps, participationSteps: ParticipationStepsProps, application: SubjectApplicationProps }

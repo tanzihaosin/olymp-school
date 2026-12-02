@@ -3,15 +3,17 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Select from './Select.vue'
 
 describe('Select', () => {
-  it('выводит варианты, сообщает о выборе и связывает поле с ошибкой', async () => {
+  it('opens the options and preserves the selected value type', async () => {
     const wrapper = await mountSuspended(Select, {
       attrs: { id: 'program' },
-      props: { label: 'Программа', placeholder: 'Выберите', options: [{ value: 'one', label: 'Первая' }, { value: 2, label: 'Вторая' }], error: 'Выберите программу' },
+      props: { label: 'Программа', placeholder: 'Выберите', options: [{ value: 'one', label: 'Первая', description: 'Даты смены' }, { value: 2, label: 'Вторая' }] },
     })
-    const select = wrapper.get('select')
     expect(wrapper.get('label').attributes('for')).toBe('program')
-    expect(wrapper.get('option').attributes('disabled')).toBeDefined()
-    await select.setValue('2')
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.findAll('li')).toHaveLength(2)
+    expect(wrapper.get('ul').text()).toContain('Даты смены')
+    await wrapper.findAll('li button')[1]!.trigger('click')
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([2])
+    expect(wrapper.find('ul').exists()).toBe(false)
   })
 })
