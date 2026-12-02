@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { AppHeader } from '~/widgets/header'
 import { AppFooter } from '~/widgets/footer'
+import { ScrollToTop } from '~/features/scroll-to-top'
 import { useTimeoutFn } from '@vueuse/core'
 import { Preloader } from '~/shared/ui/preloader'
 
@@ -26,5 +27,6 @@ useHead({ noscript: [{ innerHTML: '<style>.site-preloader{display:none!important
       <slot />
     </main>
     <AppFooter />
+    <ScrollToTop />
   </div>
 </template>

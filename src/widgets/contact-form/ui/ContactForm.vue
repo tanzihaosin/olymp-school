@@ -32,7 +32,7 @@ function submit() {
 
 <template>
   <section id="form" class="bg-primary relative overflow-hidden rounded-t-3xl text-white">
-    <div class="container relative pt-10 pb-[310px] sm:py-18 lg:pt-[90px]">
+    <div class="container relative pt-10 pb-[270px] sm:py-18 lg:pt-[90px]">
       <div class="relative z-10 space-y-5 sm:space-y-8">
         <UiHeading as="h2" variant="custom" class="max-w-[674px] text-3xl leading-tight font-bold md:text-4xl">{{ title }}</UiHeading>
         <form v-if="!submissionSucceeded" novalidate class="flex flex-col gap-4 [&_.text-error]:font-semibold [&_.text-error]:text-white sm:max-w-[55.6%]" @submit.prevent="submit">
@@ -50,7 +50,7 @@ function submit() {
         </form>
         <UiHeading v-else as="h3" variant="custom" class="text-2xl font-bold">{{ contactFormData.success }}</UiHeading>
       </div>
-      <NuxtPicture :src="image" class="pointer-events-none absolute right-0 bottom-0 block h-[80%] w-auto pt-10 max-[1000px]:h-auto max-[1000px]:max-w-[260px]" :img-attrs="{ class: 'h-full w-auto max-[1000px]:h-auto max-[1000px]:w-full' }" />
+      <NuxtPicture :src="image" class="pointer-events-none absolute right-0 bottom-0 block h-[80%] w-auto pt-10 max-sm:right-auto max-sm:left-1/2 max-sm:-translate-x-1/2 max-[1000px]:h-auto max-[1000px]:max-w-[260px]" :img-attrs="{ class: 'h-full w-auto max-[1000px]:h-auto max-[1000px]:w-full' }" />
     </div>
   </section>
 </template>

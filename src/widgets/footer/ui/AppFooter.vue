@@ -3,7 +3,7 @@ import { footerData } from '../model/Footer.data'
 </script>
 
 <template>
-  <footer class="bg-primary-dark text-white">
+  <footer id="footer" class="bg-primary-dark text-white">
     <div class="container space-y-8 pt-9 pb-8 sm:space-y-11 sm:pt-7 sm:pb-4">
       <div class="flex flex-col justify-between gap-11 lg:flex-row">
         <div class="flex flex-col gap-8 sm:flex-row sm:gap-14">
