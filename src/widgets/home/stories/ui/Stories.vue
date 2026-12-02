@@ -49,7 +49,7 @@ onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <template>
-  <section class="relative mt-6 pb-10 md:-mt-40">
+  <section class="relative">
     <div class="container">
       <UiSwiper :options="options" :slide-labels="labels" :navigation="false">
         <swiper-slide v-for="item in items" :key="item.image">

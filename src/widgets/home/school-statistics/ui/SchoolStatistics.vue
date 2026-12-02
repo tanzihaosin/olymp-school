@@ -5,7 +5,7 @@ defineProps<SchoolStatisticsProps>()
 </script>
 
 <template>
-  <section class="container py-12 md:py-16">
+  <section class="container">
     <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3 md:gap-10">
       <div v-for="(item, index) in items" :key="item.value" :class="index > 0 ? 'md:flex md:flex-col md:items-center' : ''">
         <UiText variant="custom" class="text-primary text-6xl leading-none font-display font-bold uppercase md:text-7xl">{{ item.value }}</UiText>

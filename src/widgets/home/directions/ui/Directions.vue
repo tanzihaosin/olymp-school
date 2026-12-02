@@ -6,7 +6,7 @@ defineProps<DirectionsProps>()
 </script>
 
 <template>
-  <section id="direction" class="container overflow-hidden py-12 md:py-20">
+  <section id="direction" class="container overflow-hidden">
     <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <UiText variant="custom" class="mt-5 max-w-[790px] text-xl sm:mt-8">{{ description }}</UiText>
 

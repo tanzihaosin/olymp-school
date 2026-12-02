@@ -6,7 +6,7 @@ const { title, phone, email, address, socialLinks, map, reviewsUrl } = contactsD
 </script>
 
 <template>
-  <section class="container overflow-hidden py-12 md:py-20">
+  <section class="container overflow-hidden">
     <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <div class="mt-9 grid max-w-[730px] grid-cols-1 gap-8 min-[550px]:grid-cols-2">
       <div class="flex flex-col gap-2">

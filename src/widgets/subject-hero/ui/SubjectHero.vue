@@ -5,7 +5,7 @@ defineProps<SubjectHeroProps>()
 </script>
 
 <template>
-  <section class="container my-10 flex flex-col items-center gap-5 md:flex-row md:justify-between">
+  <section class="container flex flex-col items-center gap-5 md:flex-row md:justify-between">
     <div class="flex flex-col items-center text-center md:block md:text-left">
       <UiText variant="custom" class="text-lg font-bold sm:text-2xl lg:text-3xl">
         <span class="font-display">{{ schoolNameAccent }}</span> {{ schoolName }}

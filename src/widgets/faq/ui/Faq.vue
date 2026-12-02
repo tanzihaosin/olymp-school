@@ -7,7 +7,7 @@ const current = computed(() => props.categories.find(category => category.value 
 </script>
 
 <template>
-  <section id="faq" class="container overflow-hidden py-12 md:py-20">
+  <section id="faq" class="container overflow-hidden">
     <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <div class="mt-5 space-y-5 md:mt-9 md:space-y-10">
       <UiTabs v-model="active" :items="categories" />

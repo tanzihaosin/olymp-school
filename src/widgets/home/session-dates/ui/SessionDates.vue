@@ -5,7 +5,7 @@ defineProps<SessionDatesProps>()
 </script>
 
 <template>
-  <section class="container overflow-hidden py-12 md:py-20">
+  <section class="container overflow-hidden">
     <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <div class="bg-primary-light mt-6 flex flex-col overflow-hidden rounded-2xl md:flex-row">
       <div class="bg-primary flex w-full shrink-0 flex-col items-center justify-center rounded-2xl px-6 py-10 text-white md:w-[42%]">

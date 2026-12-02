@@ -7,7 +7,7 @@ const sliderOptions = { slidesPerView: 'auto' as const, spaceBetween: 24 }
 </script>
 
 <template>
-  <section class="container py-12 md:py-20">
+  <section class="container">
     <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>
     <div class="bg-primary-light mt-9 grid overflow-hidden rounded-2xl min-[700px]:grid-cols-2">
       <div class="bg-primary flex flex-col items-center gap-6 rounded-2xl px-6 py-6 lg:px-12 lg:py-13">

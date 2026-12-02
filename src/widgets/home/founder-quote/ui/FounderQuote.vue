@@ -5,7 +5,7 @@ defineProps<FounderQuoteProps>()
 </script>
 
 <template>
-  <section class="container py-10 md:py-16">
+  <section class="container">
     <div
       class="bg-primary relative flex min-h-[336px] items-center justify-between overflow-hidden rounded-3xl pt-11 pr-5 pl-[72px] text-white max-[1100px]:pl-10 max-[880px]:flex-col max-[880px]:items-start max-[880px]:pt-22 max-[660px]:px-5"
     >

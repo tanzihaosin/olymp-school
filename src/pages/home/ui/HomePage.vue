@@ -35,14 +35,18 @@ if (siteUrl) useHead({ link: [{ rel: 'canonical', href: siteUrl }] })
 </script>
 
 <template>
-  <div>
-    <UiMarquee class="bg-blue py-3 text-white" :speed="10">
-      <span v-for="text in data.marquee" :key="text" class="font-semibold whitespace-nowrap">
-        {{ text }}
-      </span>
-    </UiMarquee>
-    <HeroSection v-bind="data.hero" />
-    <Stories v-bind="data.stories" />
+  <div class="space-y-24 md:space-y-40">
+    <div>
+      <UiMarquee class="bg-blue py-3 text-white" :speed="10">
+        <span v-for="text in data.marquee" :key="text" class="font-semibold whitespace-nowrap">
+          {{ text }}
+        </span>
+      </UiMarquee>
+      <HeroSection v-bind="data.hero" />
+      <div class="relative mt-6 md:-mt-40">
+        <Stories v-bind="data.stories" />
+      </div>
+    </div>
     <FounderQuote v-bind="data.founderQuote" />
     <AboutSchool v-bind="data.aboutSchool" />
     <SchoolStatistics v-bind="data.schoolStatistics" />

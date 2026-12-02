@@ -5,7 +5,7 @@ defineProps<AboutSchoolProps>()
 </script>
 
 <template>
-  <section class="container pt-10 md:pt-16">
+  <section class="container">
     <div class="grid items-start gap-8 md:grid-cols-[1.25fr_1fr] md:gap-10">
       <div>
         <UiHeading as="h2" variant="custom" class="section-heading">{{ title }}</UiHeading>

@@ -1,0 +1,84 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]:
+          - link [ref=e9] [cursor=pointer]:
+            - /url: /
+          - link [ref=e10] [cursor=pointer]:
+            - /url: https://mipt.ru/
+        - button [ref=e14] [cursor=pointer]
+    - main [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e20]:
+          - paragraph [ref=e21]: ОЛИМПИАДНЫЕ ШКОЛЫ МФТИ
+          - heading "Информатика" [level=1] [ref=e22]
+          - paragraph [ref=e23]: Погружение в олимпиадное программирование. Упор на алгоритмы, структуры данных и тактику решения задач, соответствующих уровню от регионального до заключительного этапа ВсОШ и Открытой олимпиады школьников
+        - generic [ref=e26]:
+          - heading "Зимние смены" [level=2] [ref=e27]
+          - paragraph [ref=e28]: "2027"
+          - generic [ref=e29]:
+            - generic [ref=e30]: 4–12 января
+            - generic [ref=e31]: 9–11 классы
+          - link "Подать заявку" [ref=e32] [cursor=pointer]:
+            - /url: https://edu.mipt.ru/member/
+    - contentinfo [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]:
+              - link [ref=e38] [cursor=pointer]:
+                - /url: https://mipt.ru/
+              - link [ref=e42] [cursor=pointer]:
+                - /url: /
+              - link [ref=e46] [cursor=pointer]:
+                - /url: https://edu.mipt.ru/
+            - navigation [ref=e55]:
+              - list [ref=e56]:
+                - listitem [ref=e57]:
+                  - link "Главная" [ref=e58] [cursor=pointer]:
+                    - /url: /
+                - listitem [ref=e59]:
+                  - link "Предметы" [ref=e60] [cursor=pointer]:
+                    - /url: /#direction
+                - listitem [ref=e61]:
+                  - link "FAQ" [ref=e62] [cursor=pointer]:
+                    - /url: /#faq
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - link "it-education@phystech.edu" [ref=e65] [cursor=pointer]:
+                - /url: mailto:it-education@phystech.edu
+              - generic [ref=e66]:
+                - link "+7 967 555-04-36" [ref=e67] [cursor=pointer]:
+                  - /url: tel:+79675550436
+                - generic [ref=e68]: "Режим работы (пн–пт): 10:00–18:00"
+              - paragraph [ref=e69]: 141701, Россия, Московская область,г. Долгопрудный, Научный пер., д. 4 корпус 1«Физтех.Цифра», ауд. 3.30
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - link "Политика обработки персональных данных МФТИ" [ref=e72] [cursor=pointer]:
+                  - /url: /files/Политика обработки персональных данных МФТИ.pdf
+                - link "Сведения об образовательной организации" [ref=e73] [cursor=pointer]:
+                  - /url: https://new.mipt.ru/sveden/common
+                - link "Лицензия на осуществление образовательной деятельности" [ref=e74] [cursor=pointer]:
+                  - /url: /files/education-license.pdf
+              - generic [ref=e75]:
+                - link [ref=e76] [cursor=pointer]:
+                  - /url: https://vk.com/miptschool
+                - link [ref=e80] [cursor=pointer]:
+                  - /url: https://t.me/miptschool
+                - link [ref=e84] [cursor=pointer]:
+                  - /url: https://max.ru/miptschool
+        - paragraph [ref=e87]: Copyright © 2026 МФТИ
+  - generic [ref=e89]:
+    - button "Nuxt DevTools" [ref=e90] [cursor=pointer]
+    - dialog:
+      - generic: Nuxt DevTools
+      - paragraph: "Nuxt DevTools enables development features in your project. Install it with:"
+      - generic:
+        - code: npm i -D @nuxt/devtools@^4.2.2
+        - button "Copy command"
+      - generic:
+        - generic:
+          - button "Hide in this session"
+          - button "Disable entirely"
+        - button "Install Nuxt DevTools"
