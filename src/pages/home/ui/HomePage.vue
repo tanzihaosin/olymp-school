@@ -55,7 +55,7 @@ if (siteUrl) useHead({ link: [{ rel: 'canonical', href: siteUrl }] })
     <SessionDates v-bind="data.sessionDates" />
     <SessionFormat v-bind="data.sessionFormat" />
     <Price v-bind="data.price" />
-    <Faq v-bind="data.faq" />
+    <Faq />
     <Contacts />
     <ContactForm />
   </div>

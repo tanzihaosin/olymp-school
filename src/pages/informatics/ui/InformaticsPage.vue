@@ -7,6 +7,7 @@ import { SessionFormat } from '~/widgets/session-format'
 import { DailySchedule } from '~/widgets/daily-schedule'
 import { Price } from '~/widgets/price'
 import { ParticipationSteps } from '~/widgets/participation-steps'
+import { Faq } from '~/widgets/faq'
 import { data } from '../model/InformaticsPage.data'
 </script>
 
@@ -20,5 +21,6 @@ import { data } from '../model/InformaticsPage.data'
     <DailySchedule v-bind="data.dailySchedule" />
     <Price v-bind="data.price" />
     <ParticipationSteps v-bind="data.participationSteps" />
+    <Faq />
   </div>
 </template>

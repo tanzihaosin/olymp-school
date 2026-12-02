@@ -1,9 +1,16 @@
 ﻿<script setup lang="ts">
 import type { FaqProps } from '../model/Faq.types'
+import { faqData } from '../model/Faq.data'
 
-const props = defineProps<FaqProps>()
+const props = withDefaults(defineProps<Partial<FaqProps>>(), {
+  title: faqData.title,
+  categories: () => faqData.categories,
+})
 const active = ref(props.categories[0]?.value ?? '')
 const current = computed(() => props.categories.find(category => category.value === active.value))
+watch(() => props.categories, (categories) => {
+  if (!categories.some(category => category.value === active.value)) active.value = categories[0]?.value ?? ''
+})
 </script>
 
 <template>
