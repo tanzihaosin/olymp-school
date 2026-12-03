@@ -6,6 +6,7 @@ import { useTimeoutFn } from '@vueuse/core'
 import { Preloader } from '~/shared/ui/preloader'
 
 const menuOpen = ref(false)
+const route = useRoute()
 const appReady = ref(false)
 const minimumTimeElapsed = ref(false)
 const { start } = useTimeoutFn(() => { minimumTimeElapsed.value = true }, 500, { immediate: false })
@@ -22,7 +23,7 @@ useHead({ noscript: [{ innerHTML: '<style>.site-preloader{display:none!important
 <template>
   <div class="flex min-h-screen flex-col">
     <Preloader :visible="loading" />
-    <AppHeader v-model="menuOpen" />
+    <AppHeader v-model="menuOpen" :variant="route.meta.header === 'grants' ? 'grants' : 'default'" />
     <main class="flex flex-1 flex-col" :inert="menuOpen || undefined">
       <slot />
     </main>

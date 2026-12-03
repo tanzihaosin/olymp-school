@@ -16,3 +16,13 @@ export const headerData: AppHeaderProps = {
   ],
   cta: { text: 'Личный кабинет', link: 'https://edu.mipt.ru/member/' },
 }
+
+export const grantsHeaderData: AppHeaderProps = {
+  logos: headerData.logos,
+  partnerLogo: '/images/header/sber.png',
+  nav: [
+    { text: 'Гранты', link: '/grants' },
+    { text: 'Олимпиадные школы', link: '/' },
+  ],
+  cta: headerData.cta,
+}

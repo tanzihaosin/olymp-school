@@ -1,4 +1,5 @@
 export interface AppHeaderProps {
+  partnerLogo?: string
   logos: {
     link: string
     image: string
