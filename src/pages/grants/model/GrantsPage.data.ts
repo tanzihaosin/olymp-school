@@ -2,6 +2,7 @@ import type { GrantsHeroProps } from '~/widgets/grants/hero'
 import type { GrantsDirectionsProps } from '~/widgets/grants/directions'
 import type { GrantsEligibilityProps } from '~/widgets/grants/eligibility'
 import type { GrantsMotivationLetterProps } from '~/widgets/grants/motivation-letter'
+import type { GrantsSchoolApplicationProps } from '~/widgets/grants/school-application'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -51,4 +52,12 @@ export const data = {
     },
     action: { text: typograf('Подать на грант'), link: '/' },
   },
-} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps, motivationLetter: GrantsMotivationLetterProps }
+  schoolApplication: {
+    title: typograf('Увеличь свои шансы на грант!'),
+    image: '/images/grants/school-application/megaphone.png',
+    introduction: typograf('При дополнительной подаче от школы — твои шансы возрастают. Попроси учителя заполнить заявку от школы. Учитель должен предложить не менее 3-х учеников от школы подходящих по условиям'),
+    description: typograf('При подаче от 3 до 5 школьников — гарантировано получение не менее одного гранта. От 6 до 10 школьников — не менее двух грантов. От 11 чел — не менее трех грантов.'),
+    documentPrefix: typograf('Полные условия читай в'),
+    document: { text: typograf('Положении о выдачи грантов'), link: '/files/grants-competition-rules-2026.pdf' },
+  },
+} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps, motivationLetter: GrantsMotivationLetterProps, schoolApplication: GrantsSchoolApplicationProps }
