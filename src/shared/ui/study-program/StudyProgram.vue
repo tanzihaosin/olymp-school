@@ -7,7 +7,7 @@ withDefaults(defineProps<StudyProgramProps>(), { columns: 1, slider: false })
 
 <template>
   <div v-if="slides.length" class="relative">
-    <UiSwiper v-if="slider && slides.length > 1" :slide-labels="slides.map(slide => slide.groups.map(group => group.title).join(', '))" :options="{ autoHeight: true, spaceBetween: 24 }">
+    <UiSwiper v-if="slider && slides.length > 1" :slide-labels="slides.map(slide => slide.groups.map(group => group.title).join(', '))" :options="{ autoHeight: true, spaceBetween: 24, autoplay: false }">
       <swiper-slide v-for="(slide, index) in slides" :key="index">
         <StudyProgramSlide :groups="slide.groups" :columns="columns" />
       </swiper-slide>
