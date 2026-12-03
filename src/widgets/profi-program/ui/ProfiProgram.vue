@@ -21,6 +21,7 @@ const emit = defineEmits<{ action: [] }>()
       </div>
     </div>
     <UiStudyProgram v-bind="program" class="mt-10" />
+    <UiText v-if="note" variant="custom" class="mt-4 rounded-b-2xl bg-primary-light px-3 py-3.5 text-center font-medium">{{ note }}</UiText>
     <div v-if="action" class="mt-10 flex justify-center md:justify-start">
       <UiAction :to="action.link" variant="secondary" class="max-w-65 text-center" @click="!action.link && emit('action')">{{ action.text }}</UiAction>
     </div>

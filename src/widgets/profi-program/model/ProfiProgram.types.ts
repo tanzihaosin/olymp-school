@@ -5,5 +5,6 @@ export interface ProfiProgramProps {
   paragraphs: string[]
   notice: { text: string, image: string, action: { text: string, link: string } }
   program: StudyProgramProps
+  note?: string
   action?: { text: string, link?: string }
 }
