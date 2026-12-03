@@ -1,5 +1,5 @@
 import type { SubjectHeroProps } from '~/widgets/subject-hero'
-import type { SummerSessionsBannerProps } from '~/widgets/chemistry/summer-sessions-banner'
+import type { SummerSessionsBannerProps } from '~/widgets/summer-sessions-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
 import type { StudyProgramProps } from '~/widgets/study-program'
 import type { SessionFormatProps } from '~/widgets/session-format'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SubjectHero } from '~/widgets/subject-hero'
-import { SummerSessionsBanner } from '~/widgets/chemistry/summer-sessions-banner'
+import { SummerSessionsBanner } from '~/widgets/summer-sessions-banner'
 import { SubjectBenefits } from '~/widgets/subject-benefits'
 import { StudyProgram } from '~/widgets/study-program'
 import { SessionFormat } from '~/widgets/session-format'
