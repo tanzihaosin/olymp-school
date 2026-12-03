@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { GrantsHero } from '~/widgets/grants/hero'
+import { GrantsDirections } from '~/widgets/grants/directions'
+import { GrantsEligibility } from '~/widgets/grants/eligibility'
 import { data } from '../model/GrantsPage.data'
 </script>
 
 <template>
-  <GrantsHero v-bind="data.hero" />
+  <div class="space-y-16">
+    <GrantsHero v-bind="data.hero" />
+    <GrantsDirections v-bind="data.directions" />
+    <GrantsEligibility v-bind="data.eligibility" />
+  </div>
 </template>
