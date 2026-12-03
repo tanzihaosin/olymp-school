@@ -1,6 +1,7 @@
 import type { GrantsHeroProps } from '~/widgets/grants/hero'
 import type { GrantsDirectionsProps } from '~/widgets/grants/directions'
 import type { GrantsEligibilityProps } from '~/widgets/grants/eligibility'
+import type { GrantsMotivationLetterProps } from '~/widgets/grants/motivation-letter'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -34,4 +35,20 @@ export const data = {
       { percentage: typograf('60%'), description: typograf('покрытие стоимости участия — для ПиПов регионального этапа ВсОШ (финалисты, которые подали заявку от школы, получают полное покрытие стоимости)') },
     ],
   },
-} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps }
+  motivationLetter: {
+    title: typograf('Мотивационное письмо'),
+    description: typograf('Рекомендуемый объём мотивационного письма — не более 2 страниц печатного текста формата А4. Придерживайся следующего плана.'),
+    items: [
+      { title: typograf('1. Опыт и достижения'), text: typograf('Чем из того, что ты уже сделал, ты гордишься? Расскажи о своем самом ярком результате — нам важно увидеть твой бэкграунд и то, как ты умеешь доводить дело до конца.') },
+      { title: typograf('2. План на ближайшие годы'), text: typograf('В какой вуз и на какой факультет ты мечтаешь поступить? Как участие в смене поможет тебе сделать первый шаг к этой цели и подготовиться к университетской нагрузке? Расскажи про университет мечты. Нам важно понять, как участие в смене повлияет на достижение твоих целей.') },
+      { title: typograf('3. Текущие знания и «пробелы»'), text: typograf('Какая тема в предмете тебе никак не дается, хотя ты честно пытаешься её понять? Расскажи, как именно занятия на смене помогут тебе наконец «пробить» эту стену. Не бойся признаться в пробелах. Нам важно увидеть, что ты понимаешь свои слабые места и готов над ними работать, а не просто хочешь «послушать что-нибудь интересное».') },
+      { title: typograf('4. Твой вклад'), text: typograf('Чем ты можешь быть полезен или интересен другим ребятам? Расскажи о своем хобби или навыке, который сможет удивить или вдохновить всех. Может, ты круто играешь на гитаре, знаешь всё о нейросетях или умеешь объяснять сложные вещи простыми словами. Расскажи, почему с тобой будет круто в одной команде.') },
+    ],
+    image: '/images/grants/motivation-letter/student.png',
+    achievements: {
+      title: typograf('Другие достижения'),
+      description: typograf('Наличие дипломов по профильным предметам олимпиад РСОШ (математика, физика, информатика, химия и смежные направления). При прочих равных участник с дипломами по олимпиадам имеет преимущество при отборе.'),
+    },
+    action: { text: typograf('Подать на грант'), link: '/' },
+  },
+} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps, motivationLetter: GrantsMotivationLetterProps }
