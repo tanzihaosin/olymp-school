@@ -18,4 +18,14 @@ describe('Faq', () => {
     await wrapper.setProps({ categories: [{ value: 'second', label: 'Вторая', items: [{ question: 'Другой вопрос', answer: 'Ответ' }] }] })
     expect(wrapper.text()).toContain('Другой вопрос')
   })
+
+  it('shows a single category without tabs and keeps answers closed initially', async () => {
+    const wrapper = await mountSuspended(Faq, {
+      props: { categories: [{ value: 'grants', label: 'Гранты', items: [{ question: 'Условия?', answer: 'Ответ' }] }] },
+    })
+    expect(wrapper.text()).not.toContain('Гранты')
+    expect(wrapper.get('li div.grid').attributes('inert')).toBeDefined()
+    await wrapper.get('li button').trigger('click')
+    expect(wrapper.get('li div.grid').attributes('inert')).toBeUndefined()
+  })
 })
