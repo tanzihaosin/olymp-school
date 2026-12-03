@@ -4,6 +4,7 @@ import { GrantsDirections } from '~/widgets/grants/directions'
 import { GrantsEligibility } from '~/widgets/grants/eligibility'
 import { GrantsMotivationLetter } from '~/widgets/grants/motivation-letter'
 import { GrantsSchoolApplication } from '~/widgets/grants/school-application'
+import { GrantsTeacherApplication } from '~/widgets/grants/teacher-application'
 import { data } from '../model/GrantsPage.data'
 </script>
 
@@ -14,5 +15,6 @@ import { data } from '../model/GrantsPage.data'
     <GrantsEligibility v-bind="data.eligibility" />
     <GrantsMotivationLetter v-bind="data.motivationLetter" />
     <GrantsSchoolApplication v-bind="data.schoolApplication" />
+    <GrantsTeacherApplication v-bind="data.teacherApplication" />
   </div>
 </template>

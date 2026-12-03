@@ -3,6 +3,7 @@ import type { GrantsDirectionsProps } from '~/widgets/grants/directions'
 import type { GrantsEligibilityProps } from '~/widgets/grants/eligibility'
 import type { GrantsMotivationLetterProps } from '~/widgets/grants/motivation-letter'
 import type { GrantsSchoolApplicationProps } from '~/widgets/grants/school-application'
+import type { GrantsTeacherApplicationProps } from '~/widgets/grants/teacher-application'
 import { typograf } from '~/shared/lib/typograf'
 
 export const data = {
@@ -60,4 +61,29 @@ export const data = {
     documentPrefix: typograf('Полные условия читай в'),
     document: { text: typograf('Положении о выдачи грантов'), link: '/files/grants-competition-rules-2026.pdf' },
   },
-} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps, motivationLetter: GrantsMotivationLetterProps, schoolApplication: GrantsSchoolApplicationProps }
+  teacherApplication: {
+    title: typograf('Заявка от учителя'),
+    subtitle: ['Готовите участников олимпиад?', 'Мы поможем вырастить победителей!'].map(typograf),
+    image: '/images/grants/teacher-application/teacher.png',
+    placeholders: {
+      firstName: typograf('Имя учителя'),
+      middleName: typograf('Отчество учителя'),
+      lastName: typograf('Фамилия учителя'),
+      school: typograf('Школа'),
+      subject: typograf('Предмет, который Вы преподаёте'),
+      email: typograf('Email'),
+    },
+    file: { label: typograf('Прикрепить документы'), removeText: typograf('Удалить документ'), accept: '.png,.jpg,.jpeg,.pdf,.doc,.docx,.xlsx' },
+    consentPrefix: typograf('Я даю'),
+    consentLink: typograf('согласие на обработку моих персональных данных'),
+    privacyUrl: '/files/Политика обработки персональных данных МФТИ.pdf',
+    submitText: typograf('Отправить'),
+    requiredMessage: typograf('Это обязательное поле'),
+    invalidNameMessage: typograf('Разрешена только кириллица'),
+    invalidEmailMessage: typograf('Введите корректный адрес почты'),
+    invalidFileTypeMessage: typograf('Неподдерживаемый формат файла'),
+    invalidFileSizeMessage: typograf('Максимальный размер файла — 5 МБ'),
+    consentMessage: typograf('Необходимо ваше согласие'),
+    unavailableMessage: typograf('Отправка заявки пока недоступна.'),
+  },
+} satisfies { hero: GrantsHeroProps, directions: GrantsDirectionsProps, eligibility: GrantsEligibilityProps, motivationLetter: GrantsMotivationLetterProps, schoolApplication: GrantsSchoolApplicationProps, teacherApplication: GrantsTeacherApplicationProps }
