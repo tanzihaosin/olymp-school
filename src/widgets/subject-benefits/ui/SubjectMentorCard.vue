@@ -12,7 +12,8 @@ defineProps<SubjectMentor>()
       <div>
         <UiHeading as="h3" variant="custom" class="text-2xl leading-tight font-semibold lg:text-4xl lg:leading-tight"><template v-for="(line, index) in name" :key="line"><br v-if="index" />{{ line }}</template></UiHeading>
         <UiText variant="custom" class="mt-3 text-base font-bold italic">{{ role }}</UiText>
-        <ul class="mt-5 list-disc space-y-3 pl-4 text-base">
+        <UiText v-if="description" variant="custom" class="mt-5">{{ description }}</UiText>
+        <ul v-if="achievements?.length" class="mt-5 list-disc space-y-3 pl-4 text-base">
           <li v-for="achievement in achievements" :key="achievement">{{ achievement }}</li>
         </ul>
       </div>

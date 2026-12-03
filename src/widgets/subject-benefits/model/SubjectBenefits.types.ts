@@ -16,5 +16,6 @@ export interface SubjectMentor {
   role: string
   image: string
   background: string
-  achievements: string[]
+  achievements?: string[]
+  description?: string
 }

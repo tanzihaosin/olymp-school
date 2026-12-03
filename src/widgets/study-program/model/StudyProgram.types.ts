@@ -4,5 +4,6 @@ export interface StudyProgramProps {
   title: string
   description: string
   program: StudyProgramUiProps
+  prerequisites?: { title: string, groups: { title: string, items: string[] }[] }
   action?: { text: string, link?: string }
 }
