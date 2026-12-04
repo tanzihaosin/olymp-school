@@ -1,97 +1,90 @@
-# Nuxt Minimal Starter
+# Олимпиадные школы МФТИ
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Сайт Олимпиадных школ МФТИ: направления подготовки, информация о сменах и грантах для школьников и их родителей.
 
-## Setup
+[Официальный сайт](https://edu.mipt.ru/olymp-school) · [Демо](https://tanzihaosin.github.io/olymp-school/) · [Быстрый старт](#быстрый-старт)
 
-Use Node.js 24.15.0 or newer (or another version supported by Nuxt).
+![Главная страница Олимпиадных школ МФТИ](docs/screenshots/home.png)
 
-Make sure to install dependencies:
+## О проекте
+
+Сайт помогает выбрать направление подготовки к олимпиадам, узнать о программе занятий, формате и стоимости смен, преподавателях и условиях участия. Отдельная страница посвящена грантам на обучение.
+
+Страницы собраны из самостоятельных виджетов с типизированными данными. Общие блоки используются на нескольких направлениях, а содержимое каждой страницы хранится в её модели.
+
+## Возможности
+
+- Страницы направлений: математика, физика, информатика, машинное обучение, химия, инженерная физика и кибербезопасность.
+- Информация о датах, программе, формате и стоимости смен.
+- Условия получения грантов и материалы для подачи заявки.
+- Истории, отзывы, ответы на частые вопросы и контакты с картой.
+
+## Скриншоты
+
+**Гранты**
+
+![Страница грантов](docs/screenshots/grants.png)
+
+**Математика**
+
+![Страница направления «Математика»](docs/screenshots/math.png)
+
+**Информатика**
+
+![Страница направления «Информатика»](docs/screenshots/informatics.png)
+
+## Технологии
+
+Nuxt 4, Vue 3, TypeScript, Tailwind CSS 4, Nuxt Image и Swiper. Проверки и тесты используют ESLint, Steiger, Vitest и Playwright. Исходный код организован по принципам Feature-Sliced Design.
+
+## Быстрый старт
+
+Понадобятся Git и Node.js 24 с npm — эта версия Node.js используется в GitHub Actions.
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+git clone https://github.com/tanzihaosin/olymp-school.git
+cd olymp-school
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Откройте адрес, который выведет Nuxt (обычно <http://localhost:3000>). Команда `npm run dev` сначала проверяет архитектуру FSD и типы. Для остановки сервера нажмите `Ctrl+C`.
 
-Build the application for production:
+## Как посмотреть проект
+
+На главной странице выберите направление, чтобы перейти к его описанию. Страница грантов доступна по адресу `/grants`; страницы направлений — по адресам `/math`, `/physics`, `/informatics`, `/ml`, `/chemistry`, `/engineering-physics` и `/cybersecurity`.
+
+## Проверка и публикация
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run lint       # ESLint
+npm run lint:fsd   # Проверка архитектуры FSD
+npm run typecheck  # Проверка типов
+npm test           # Модульные тесты
+npx playwright install chromium # Установка браузера для сквозных тестов
+npm run test:e2e   # Сквозные тесты
+npm run generate   # Генерация статического сайта
 ```
 
-Locally preview production build:
+Результат генерации находится в `.output/public`. Workflow GitHub Actions запускается при изменениях в `main` или вручную и публикует сайт на GitHub Pages. В настройках репозитория в разделе **Pages → Build and deployment → Source** выберите **GitHub Actions**. Workflow автоматически задаёт базовый путь приложения и провайдер изображений.
 
-```bash
-# npm
-npm run preview
+## Яндекс Карты и SEO
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## GitHub Pages
-
-In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The deployment workflow runs on pushes to `main` and can also be started manually from the Actions tab. It generates the static site in `.output/public` and publishes it to GitHub Pages, setting the repository base path automatically.
-
-## Project structure and checks
-
-The source follows the FSD structure used by hsse: `src/app` contains the Nuxt entry point, routes, layouts and global styles; shared UI belongs in `src/shared/ui`. Add FSD layers such as `pages`, `widgets`, `features` and `entities` under `src` as needed.
-
-Run `npm run lint`, `npm run lint:fsd`, `npm run typecheck`, `npm test` and `npm run test:e2e` to check the project. Unit tests go in `src` as `*.test.ts`; end-to-end tests go in `tests/e2e` (install a browser first with `npx playwright install chromium`).
-
-## Яндекс Карты
-
-Карта использует JavaScript API 3.0 и загружается по мере приближения к блоку контактов. Ключ можно переопределить через переменную окружения `NUXT_PUBLIC_YANDEX_MAPS_API_KEY`; для GitHub Pages задайте одноимённую переменную GitHub Actions перед сборкой. В настройках ключа должны быть разрешены домены сайта и локальной разработки. Ключ используется браузером и доступен посетителям.
+Карта использует JavaScript API 3.0 и загружается по мере приближения к блоку контактов. Ключ можно переопределить через `NUXT_PUBLIC_YANDEX_MAPS_API_KEY`; для GitHub Pages задайте одноимённую переменную GitHub Actions. В настройках ключа должны быть разрешены домены сайта и локальной разработки. Ключ доступен посетителям в браузере.
 
 Отзывы загружаются отдельно через официальный виджет Яндекса. Если API карты недоступен, вместо неё отображается ссылка на Яндекс Карты.
 
-## SEO
-
 Для предпросмотра в социальных сетях задайте `NUXT_PUBLIC_SITE_URL` как полный адрес сайта с базовым путём, например `https://example.com/olymp-school/`. В GitHub Actions адрес Pages определяется автоматически; для собственного домена можно задать одноимённую переменную репозитория.
+
+## Структура
+
+```text
+src/
+├── app/       маршруты, layout и глобальные стили
+├── pages/     композиция страниц и их данные
+├── widgets/   самостоятельные блоки страниц
+├── features/  пользовательские сценарии
+└── shared/    общие компоненты, утилиты и ресурсы
+public/        изображения, шрифты и другие статические файлы
+docs/          скриншоты для документации
+```
