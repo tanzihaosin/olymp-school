@@ -12,6 +12,7 @@ withDefaults(defineProps<Partial<ContactsProps>>(), {
   map: () => contactsData.map,
   reviewsUrl: contactsData.reviewsUrl,
 })
+defineOptions({ name: 'SchoolContacts' })
 </script>
 
 <template>

@@ -9,6 +9,17 @@ import { GrantsCalendar } from '~/widgets/grants/calendar'
 import { Faq } from '~/widgets/faq'
 import { ContactForm } from '~/widgets/contact-form'
 import { data } from '../model/GrantsPage.data'
+
+useSeoMeta({
+  title: `${data.hero.title} — Олимпиадные школы МФТИ`,
+  description: data.hero.description,
+  ogTitle: `${data.hero.title} — Олимпиадные школы МФТИ`,
+  ogDescription: data.hero.description,
+  ogSiteName: 'Олимпиадные школы МФТИ',
+  ogLocale: 'ru_RU',
+  ogType: 'website',
+  twitterCard: 'summary',
+})
 </script>
 
 <template>

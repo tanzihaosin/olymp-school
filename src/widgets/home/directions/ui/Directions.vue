@@ -3,6 +3,7 @@ import type { DirectionsProps } from '../model/Directions.types'
 import DirectionCard from './DirectionCard.vue'
 
 defineProps<DirectionsProps>()
+defineOptions({ name: 'SchoolDirections' })
 </script>
 
 <template>

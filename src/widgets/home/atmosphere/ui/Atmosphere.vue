@@ -2,6 +2,7 @@
 import type { AtmosphereProps } from '../model/Atmosphere.types'
 
 defineProps<AtmosphereProps>()
+defineOptions({ name: 'SchoolAtmosphere' })
 </script>
 
 <template>

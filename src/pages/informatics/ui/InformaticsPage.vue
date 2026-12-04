@@ -14,6 +14,17 @@ import { ContactForm } from '~/widgets/contact-form'
 import { SubjectApplication } from '~/widgets/subject-application'
 import { data } from '../model/InformaticsPage.data'
 
+useSeoMeta({
+  title: `${data.hero.title} — Олимпиадные школы МФТИ`,
+  description: data.hero.description,
+  ogTitle: `${data.hero.title} — Олимпиадные школы МФТИ`,
+  ogDescription: data.hero.description,
+  ogSiteName: 'Олимпиадные школы МФТИ',
+  ogLocale: 'ru_RU',
+  ogType: 'website',
+  twitterCard: 'summary',
+})
+
 const applicationOpen = ref(false)
 </script>
 

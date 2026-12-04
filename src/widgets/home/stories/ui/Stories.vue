@@ -46,6 +46,7 @@ watch([open, frameIndex], ([isOpen]) => {
   }, 100)
 })
 onBeforeUnmount(() => clearInterval(timer))
+defineOptions({ name: 'SchoolStories' })
 </script>
 
 <template>

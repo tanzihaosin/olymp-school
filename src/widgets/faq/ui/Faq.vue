@@ -11,6 +11,7 @@ const current = computed(() => props.categories.find(category => category.value 
 watch(() => props.categories, (categories) => {
   if (!categories.some(category => category.value === active.value)) active.value = categories[0]?.value ?? ''
 })
+defineOptions({ name: 'SchoolFaq' })
 </script>
 
 <template>

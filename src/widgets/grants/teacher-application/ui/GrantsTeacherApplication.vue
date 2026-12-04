@@ -9,7 +9,7 @@ const phoneValidity = ref<PhoneValidity>('empty')
 const message = ref('')
 const allowedExtensions = ['png', 'jpg', 'jpeg', 'pdf', 'doc', 'docx', 'xlsx']
 const maxFileBytes = 5 * 1024 * 1024
-const nameError = (value: string) => !value.trim() ? props.requiredMessage : !/^[а-яё\s().,\-]+$/i.test(value.trim()) ? props.invalidNameMessage : ''
+const nameError = (value: string) => !value.trim() ? props.requiredMessage : !/^[а-яё\s().,-]+$/i.test(value.trim()) ? props.invalidNameMessage : ''
 const errors = computed(() => ({
   firstName: nameError(form.firstName),
   middleName: nameError(form.middleName),

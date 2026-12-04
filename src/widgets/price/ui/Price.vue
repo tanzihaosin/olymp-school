@@ -13,6 +13,7 @@ withDefaults(defineProps<Partial<PriceProps>>(), {
 })
 const emit = defineEmits<{ action: [] }>()
 const sliderOptions = { slidesPerView: 'auto' as const, spaceBetween: 24 }
+defineOptions({ name: 'SchoolPrice' })
 </script>
 
 <template>
