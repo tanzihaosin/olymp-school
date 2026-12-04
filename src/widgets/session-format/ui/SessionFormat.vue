@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import type { SessionFormatProps } from '../model/SessionFormat.types'
+import { sessionFormatData } from '../model/SessionFormat.data'
 
-defineProps<SessionFormatProps>()
+withDefaults(defineProps<Partial<SessionFormatProps>>(), {
+  title: sessionFormatData.title,
+  duration: sessionFormatData.duration,
+  durationLabel: sessionFormatData.durationLabel,
+  format: sessionFormatData.format,
+  description: sessionFormatData.description,
+  features: () => sessionFormatData.features,
+  images: () => sessionFormatData.images,
+})
 
 const imageLayout = ['col-span-1', 'col-span-2', 'col-span-3 lg:col-span-2', 'col-span-3 lg:col-span-2', 'col-span-2', 'col-span-1', 'col-span-1', 'col-span-2', 'col-span-3 lg:col-span-2']
 </script>

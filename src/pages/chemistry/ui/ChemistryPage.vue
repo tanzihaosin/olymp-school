@@ -22,10 +22,10 @@ const applicationOpen = ref(false)
     <SummerSessionsBanner v-bind="data.summerSessionsBanner" @action="applicationOpen = true" />
     <SubjectBenefits v-bind="data.benefits" />
     <StudyProgram v-bind="data.studyProgram" @action="applicationOpen = true" />
-    <SessionFormat v-bind="data.sessionFormat" />
+    <SessionFormat />
     <DailySchedule v-bind="data.dailySchedule" @action="applicationOpen = true" />
-    <Price v-bind="data.price" @action="applicationOpen = true" />
-    <ParticipationSteps v-bind="data.participationSteps" @action="applicationOpen = true" />
+    <Price @action="applicationOpen = true" />
+    <ParticipationSteps @action="applicationOpen = true" />
     <Faq />
     <Contacts />
     <ContactForm />

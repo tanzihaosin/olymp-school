@@ -2,10 +2,7 @@ import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SummerSessionsBannerProps } from '~/widgets/summer-sessions-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
 import type { StudyProgramProps } from '~/widgets/study-program'
-import type { SessionFormatProps } from '~/widgets/session-format'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
-import type { PriceProps } from '~/widgets/price'
-import type { ParticipationStepsProps } from '~/widgets/participation-steps'
 import type { SubjectApplicationProps } from '~/widgets/subject-application'
 import { typograf } from '~/shared/lib/typograf'
 
@@ -67,15 +64,6 @@ export const data = {
       }],
     },
   },
-  sessionFormat: {
-    title: typograf('Как проходят?'),
-    duration: typograf('9'),
-    durationLabel: typograf('дней'),
-    format: typograf('ОЧНО'),
-    description: typograf('На кампусе МФТИ — интенсивная подготовка и максимальное погружение в студенческую атмосферу Физтеха'),
-    features: ['Ключевые олимпиадные темы', 'Дорешки', '2 тренировочные олимпиады', 'Комфортное общежитие', '5-разовое питание', 'Безопасность', 'Спортивные мероприятия', 'Развлекательные мероприятия'].map(typograf),
-    images: Array.from({ length: 9 }, (_, index) => `/images/session-format/${index + 1}.png`),
-  },
   dailySchedule: {
     title: typograf('Распорядок учебного дня'),
     description: typograf('В выходные и дни написания олимпиад расписание меняется.'),
@@ -83,38 +71,7 @@ export const data = {
     mobileImage: '/images/daily-schedule/timeline_mob.png',
     action: { text: typograf('Зарегистрироваться') },
   },
-  price: {
-    title: typograf('Стоимость'),
-    amount: typograf('138 000 ₽'),
-    included: [
-      { text: typograf('Образовательная программа') },
-      { text: typograf('5-разовое питание'), highlighted: true },
-      { text: typograf('Проживание в общежитии на кампусе МФТИ'), highlighted: true },
-      { text: typograf('Мерч') },
-      { text: typograf('Вечерние мероприятия'), highlighted: true },
-      { text: typograf('Сертификат') },
-    ],
-    description: typograf('Мы ценим каждого участника и хотим сделать обучение доступным. У нас действуют различные скидки, которые можно комбинировать.'),
-    benefits: [
-      { icon: 'price-olympiad', title: typograf('я олимпиадник'), discount: typograf('от 10 до 30%'), description: typograf('Победитель или призёр профильной олимпиады') },
-      { icon: 'price-returning', title: typograf('я вернулся'), discount: typograf('от 5 до 20%'), description: typograf('Участники Олимпиадных школ, которые приезжают в третий и более раз') },
-      { icon: 'price-family', title: typograf('нас много'), discount: typograf('от 10 до 30%'), description: typograf('Дети из многодетных семей') },
-      { icon: 'price-school', title: typograf('учусь в ЗФТШ'), discount: typograf('10%'), description: typograf('Учащиеся в ЗФТШ МФТИ') },
-    ],
-    action: { text: typograf('Зарегистрироваться') },
-  },
-  participationSteps: {
-    title: typograf('Как стать участником'),
-    steps: [
-      { title: typograf('Зарегистрироваться'), image: '/images/participation-steps/Group.png', variant: 'first' },
-      { title: typograf('Заполнить анкету в личном кабинете'), image: '/images/participation-steps/Group-3.png', variant: 'second' },
-      { title: typograf('Оплатить обучение'), image: '/images/participation-steps/Group-7508.png', variant: 'third' },
-      { title: typograf('Собрать документы для участия в смене'), description: typograf('паспорт (или свидетельство о рождении), медицинская справка 079/у, справка об эпидемиологическом окружении (срок действия справки составляет 3 дня), полис ОМС и согласие родителей'), image: '/images/participation-steps/Group-2.png', variant: 'fourth' },
-      { title: typograf('Начать обучение на смене'), image: '/images/participation-steps/Group-6.png', variant: 'fifth' },
-    ],
-    action: { text: typograf('Зарегистрироваться') },
-  },
-  application: {
+ application: {
     lastNamePlaceholder: typograf('Фамилия'),
     firstNamePlaceholder: typograf('Имя'),
     emailPlaceholder: typograf('Email'),
@@ -131,4 +88,4 @@ export const data = {
     consentError: typograf('Необходимо ваше согласие'),
     unavailableMessage: typograf('Отправка заявки пока недоступна.'),
   },
-} satisfies { hero: SubjectHeroProps, summerSessionsBanner: SummerSessionsBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, sessionFormat: SessionFormatProps, dailySchedule: DailyScheduleProps, price: PriceProps, participationSteps: ParticipationStepsProps, application: SubjectApplicationProps }
+} satisfies { hero: SubjectHeroProps, summerSessionsBanner: SummerSessionsBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }

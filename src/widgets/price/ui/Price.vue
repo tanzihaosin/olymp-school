@@ -1,8 +1,16 @@
 ﻿<script setup lang="ts">
 import type { PriceProps } from '../model/Price.types'
+import { priceData } from '../model/Price.data'
 import PriceBenefitCard from './PriceBenefitCard.vue'
 
-defineProps<PriceProps>()
+withDefaults(defineProps<Partial<PriceProps>>(), {
+  title: priceData.title,
+  amount: priceData.amount,
+  included: () => priceData.included,
+  description: priceData.description,
+  benefits: () => priceData.benefits,
+  action: () => priceData.action,
+})
 const emit = defineEmits<{ action: [] }>()
 const sliderOptions = { slidesPerView: 'auto' as const, spaceBetween: 24 }
 </script>

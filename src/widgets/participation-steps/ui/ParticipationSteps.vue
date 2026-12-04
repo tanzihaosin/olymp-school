@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import type { ParticipationStepsProps } from '../model/ParticipationSteps.types'
+import { participationStepsData } from '../model/ParticipationSteps.data'
 import ParticipationStepCard from './ParticipationStepCard.vue'
 
-defineProps<ParticipationStepsProps>()
+withDefaults(defineProps<Partial<ParticipationStepsProps>>(), {
+  title: participationStepsData.title,
+  steps: () => participationStepsData.steps,
+  action: () => participationStepsData.action,
+})
 const emit = defineEmits<{ action: [] }>()
 </script>
 
