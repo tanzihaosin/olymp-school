@@ -33,7 +33,6 @@ export const data = {
       name: ['Кулешов', 'Павел Сергеевич'].map(typograf),
       role: typograf('методист'),
       image: '/images/subject-benefits/engineering-physics.png',
-      background: '/images/subject-benefits/bg.png',
       achievements: [
         'Кандидат физико-математических наук',
         'Старший научный сотрудник Центрального института авиационного моторостроения имени П. И. Баранова',

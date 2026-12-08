@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { PersonCardProps } from './PersonCard.types'
 
-defineProps<PersonCardProps>()
+withDefaults(defineProps<PersonCardProps>(), {
+  background: '/images/subject-benefits/bg.png',
+})
 </script>
 
 <template>

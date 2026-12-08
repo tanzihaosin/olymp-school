@@ -35,7 +35,6 @@ export const data = {
       name: ['Тихонов', 'Артём Витальевич'].map(typograf),
       role: typograf('методист'),
       image: '/images/subject-benefits/chemistry.png',
-      background: '/images/subject-benefits/bg.png',
       achievements: [
         'Заместитель главного тренера сборной Москвы по химии',
         'Заведующий кафедры химии Ассоциации победителей олимпиад',

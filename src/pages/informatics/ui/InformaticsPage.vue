@@ -2,6 +2,7 @@
 import { SubjectHero } from '~/widgets/subject-hero'
 import { SeasonBanner } from '~/widgets/season-banner'
 import { SubjectBenefits } from '~/widgets/subject-benefits'
+import { SubjectTeachers } from '~/widgets/subject-teachers'
 import { StudyProgram } from '~/widgets/study-program'
 import { ProfiProgram } from '~/widgets/profi-program'
 import { SessionFormat } from '~/widgets/session-format'
@@ -33,6 +34,7 @@ const applicationOpen = ref(false)
     <SubjectHero v-bind="data.hero" />
     <SeasonBanner v-bind="data.seasonBanner" @action="applicationOpen = true" />
     <SubjectBenefits v-bind="data.benefits" />
+    <SubjectTeachers v-bind="data.teachers" />
     <StudyProgram v-bind="data.studyProgram" />
     <ProfiProgram v-bind="data.profiProgram" @action="applicationOpen = true" />
     <SessionFormat />

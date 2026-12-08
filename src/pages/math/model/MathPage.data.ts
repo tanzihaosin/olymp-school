@@ -2,6 +2,7 @@ import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
 import type { PersonQuoteProps } from '~/widgets/person-quote'
+import type { SubjectTeachersProps } from '~/widgets/subject-teachers'
 import type { StudyProgramProps } from '~/widgets/study-program'
 import type { ProfiProgramProps } from '~/widgets/profi-program'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
@@ -35,7 +36,6 @@ export const data = {
       name: ['Дениско', 'Владена Владимировна'].map(typograf),
       role: typograf('методист'),
       image: '/images/subject-benefits/math.png',
-      background: '/images/subject-benefits/bg.png',
       achievements: [
         'МФТИ — методист отделения олимпиадных школ по математике',
         'Сбер Образование — методист по математике',
@@ -53,6 +53,36 @@ export const data = {
     description: typograf('Эксперт Олимпиадных школ МФТИ. Заместитель председателя центральной предметно-методической комиссии ВсОШ по математике, многолетний главный тренер сборной России по математике. Доцент кафедры высшей математики МФТИ, кандидат физико-математических наук, доктор педагогических наук'),
     image: '/images/nazar.png',
     quote: typograf('Интерес к олимпиадным задачам сохраняется, потому что в их решении всегда есть место творчеству. Здесь мало знать стандартные приёмы. Нужно самому найти путь к решению — и именно в этом проявляются твои способности'),
+  },
+  teachers: {
+    title: ['Преподаватели', 'направления'].map(typograf),
+    items: [
+      {
+        name: ['Константинов', 'Богдан Дмитриевич'].map(typograf),
+        image: '/images/teachers/teacher-5.png',
+        achievements: ['Студент ВШБ НИУ ВШЭ', 'Преподаватель ОЦ «Сириус», автор задач заключительного этапа ВсОШ и Кубка памяти А. Н. Колмогорова по математике', 'Победитель регионального этапа ВсОШ по математике, призёр студенческой олимпиады ФКН, обладатель гран-при математического боя RUDN MATH OLYMP.'].map(typograf),
+      },
+      {
+        name: ['Талыбов', 'Рафаэль Орудж оглы'].map(typograf),
+        image: '/images/teachers/teacher-6.png',
+        achievements: ['Преподаватель выездных Олимпиадных школ МФТИ, школы ЦПМ и творческой лаборатории «Дважды два»', 'Сертифицированный учитель проекта «Математическая вертикаль»', 'Призёр Всероссийской олимпиады учителей математики по методике обучения математике (2-е место, 2025)', 'Экспертный уровень диагностики МЦКО по профильной математике (2026)'].map(typograf),
+      },
+      {
+        name: ['Маликов', 'Леонид Максимович'].map(typograf),
+        image: '/images/teachers/teacher-7.png',
+        achievements: ['Преподаватель Олимпиадных школ МФТИ с трёхлетним опытом работы на летних сменах, ассистент кружка «ФПМИ.Будущее»', 'Преподаёт школьную, высшую и олимпиадную математику', 'Призёр регионального этапа ВсОШ по математике и Московской математической олимпиады, обладатель дипломов I степени олимпиад «Физтех», «Ломоносов», «Курчатов», Всесибирской открытой и Объединённой межвузовской математических олимпиад', 'Победитель Турнира им. М. В. Ломоносова по математике, призёр олимпиады «Я — профессионал» по математике и программированию и информационным технологиям'].map(typograf),
+      },
+      {
+        name: ['Наркевич', 'Григорий Эдуардович'].map(typograf),
+        image: '/images/teachers/teacher-8.png',
+        achievements: ['Студент МФТИ', 'Преподаватель математики Олимпиадных школ МФТИ, УНПК МФТИ, школы PhysX и образовательных проектов Фонда развития Физтех-школ', 'Ассистент проектов «Атриум» и «ФПМИ.Будущее». Разрабатывает учебные материалы, руководит научными проектами школьников', 'Обладатель дипломов олимпиады «Физтех» и Балтийского научно-инженерного конкурса, соавтор научной публикации'].map(typograf),
+      },
+      {
+        name: ['Шпилевой', 'Денис Дмитриевич'].map(typograf),
+        image: '/images/teachers/teacher-9.png',
+        achievements: ['Магистрант МФТИ, выпускник бакалавриата МФТИ', 'Преподаватель кафедры АТП МФТИ и Олимпиадных школ МФТИ, составляет олимпиадные задачи и проводит олимпиады', 'Преподаватель проекта «Наука в регионы» и программ ДПО МФТИ по искусственному интеллекту и машинному обучению', 'Лауреат премии I степени 67-й Всероссийской научной конференции МФТИ'].map(typograf),
+      },
+    ],
   },
   studyProgram: {
     title: typograf('Учебная программа'),
@@ -296,4 +326,4 @@ export const data = {
     consentError: typograf('Необходимо ваше согласие'),
     unavailableMessage: typograf('Отправка заявки пока недоступна.'),
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, expertQuote: PersonQuoteProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, expertQuote: PersonQuoteProps, teachers: SubjectTeachersProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }

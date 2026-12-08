@@ -1,6 +1,7 @@
 import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
+import type { SubjectTeachersProps } from '~/widgets/subject-teachers'
 import type { StudyProgramProps } from '~/widgets/study-program'
 import type { ProfiProgramProps } from '~/widgets/profi-program'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
@@ -34,7 +35,6 @@ export const data = {
       name: ['Кондаков', 'Семён Васильевич'].map(typograf),
       role: typograf('методист'),
       image: '/images/subject-benefits/Inf1.png',
-      background: '/images/subject-benefits/bg.png',
       achievements: [
         'Студент ШАДа, магистратура «Современные компьютерные науки»',
         'Главный методист секции олимпиадного программирования в предуниверситарии МИФИ',
@@ -44,6 +44,19 @@ export const data = {
         'Старший преподаватель на 7 интенсивах по олимпиадному программированию от ВШЭ ФКН в Иннополисе, Санкт-Петербурге, Тюмени, Уфе, Оренбурге, Набережных Челнах, Ставрополе',
       ].map(typograf),
     },
+  },
+  teachers: {
+    title: ['Преподаватели', 'направления'].map(typograf),
+    items: [{
+      name: ['Евколиди', 'Константин Дмитриевич'].map(typograf),
+      image: '/images/teachers/teacher-10.png',
+      achievements: [
+        'Студент МФТИ',
+        'Семинарист и ассистент курса «Алгоритмы и структуры данных» в МФТИ, учитель информатики и программирования в школе ЦПМ',
+        'Составитель задач олимпиады «Технокубок»',
+        'Победитель и призёр регионального этапа ВсОШ по информатике, призёр олимпиад ИОИП и «Технокубок»',
+      ].map(typograf),
+    }],
   },
   studyProgram: {
     title: typograf('Учебная программа'),
@@ -96,4 +109,4 @@ export const data = {
     consentError: typograf('Необходимо ваше согласие'),
     unavailableMessage: typograf('Отправка заявки пока недоступна.'),
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, teachers: SubjectTeachersProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
