@@ -1,6 +1,6 @@
 import type { HeroSectionProps } from '~/widgets/home/hero-section'
 import type { StoriesProps } from '~/widgets/home/stories'
-import type { FounderQuoteProps } from '~/widgets/home/founder-quote'
+import type { PersonQuoteProps } from '~/widgets/person-quote'
 import type { AboutSchoolProps } from '~/widgets/home/about-school'
 import type { SchoolStatisticsProps } from '~/widgets/home/school-statistics'
 import type { AtmosphereProps } from '~/widgets/home/atmosphere'
@@ -66,6 +66,7 @@ export const data = {
     ],
   },
   founderQuote: {
+    variant: 'founder',
     quote: typograf(
       '«Мы создаём уникальное пространство для развития творческого потенциала и научного мышления у школьников, помогаем им готовиться к успешному участию в олимпиадах и вдохновляем на будущие достижения»',
     ),
@@ -91,6 +92,13 @@ export const data = {
     regions: { value: typograf('78'), description: typograf('регионов РФ, а также Беларусь и Казахстан объединились в летнем сезоне 2026') },
     illustration: '/images/about/students.png',
     illustrationDescription: typograf('Каждый пятый участник Олимпиадных школ МФТИ 2026 года стал победителем или призёром заключительного этапа ВсОШ'),
+  },
+  expertQuote: {
+    variant: 'expert',
+    name: typograf('Назар Хангельдыевич Агаханов'),
+    description: typograf('Эксперт Олимпиадных школ МФТИ. Заместитель председателя центральной предметно-методической комиссии ВсОШ по математике, многолетний главный тренер сборной России по математике. Доцент кафедры высшей математики МФТИ, кандидат физико-математических наук, доктор педагогических наук'),
+    image: '/images/nazar.png',
+    quote: typograf('Интерес к олимпиадным задачам сохраняется, потому что в их решении всегда есть место творчеству. Здесь мало знать стандартные приёмы. Нужно самому найти путь к решению — и именно в этом проявляются твои способности'),
   },
   atmosphere: {
     title: typograf('Атмосфера Физтеха'),
@@ -169,9 +177,10 @@ export const data = {
   marquee: string[]
   hero: HeroSectionProps
   stories: StoriesProps
-  founderQuote: FounderQuoteProps
+  founderQuote: PersonQuoteProps
   aboutSchool: AboutSchoolProps
   schoolStatistics: SchoolStatisticsProps
+  expertQuote: PersonQuoteProps
   atmosphere: AtmosphereProps
   directions: DirectionsProps
   sessionDates: SessionDatesProps

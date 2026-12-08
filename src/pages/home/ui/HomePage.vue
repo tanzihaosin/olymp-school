@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { HeroSection } from '~/widgets/home/hero-section'
 import { Stories } from '~/widgets/home/stories'
-import { FounderQuote } from '~/widgets/home/founder-quote'
+import { PersonQuote } from '~/widgets/person-quote'
 import { AboutSchool } from '~/widgets/home/about-school'
 import { SchoolStatistics } from '~/widgets/home/school-statistics'
 import { Atmosphere } from '~/widgets/home/atmosphere'
@@ -47,9 +47,10 @@ if (siteUrl) useHead({ link: [{ rel: 'canonical', href: siteUrl }] })
         <Stories v-bind="data.stories" />
       </div>
     </div>
-    <FounderQuote v-bind="data.founderQuote" />
+    <PersonQuote v-bind="data.founderQuote" />
     <AboutSchool v-bind="data.aboutSchool" />
     <SchoolStatistics v-bind="data.schoolStatistics" />
+    <PersonQuote v-bind="data.expertQuote" />
     <Atmosphere v-bind="data.atmosphere" />
     <Directions v-bind="data.directions" />
     <SessionDates v-bind="data.sessionDates" />

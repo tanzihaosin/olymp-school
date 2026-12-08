@@ -1,6 +1,7 @@
 import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
+import type { PersonQuoteProps } from '~/widgets/person-quote'
 import type { StudyProgramProps } from '~/widgets/study-program'
 import type { ProfiProgramProps } from '~/widgets/profi-program'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
@@ -45,6 +46,13 @@ export const data = {
         'Репетиторская практика — 9 лет — 3–11 классы, ОГЭ, ЕГЭ, олимпиады перечня РСОШ, ВсОШ, МОШ',
       ].map(typograf),
     },
+  },
+  expertQuote: {
+    variant: 'expert',
+    name: typograf('Назар Хангельдыевич Агаханов'),
+    description: typograf('Эксперт Олимпиадных школ МФТИ. Заместитель председателя центральной предметно-методической комиссии ВсОШ по математике, многолетний главный тренер сборной России по математике. Доцент кафедры высшей математики МФТИ, кандидат физико-математических наук, доктор педагогических наук'),
+    image: '/images/nazar.png',
+    quote: typograf('Интерес к олимпиадным задачам сохраняется, потому что в их решении всегда есть место творчеству. Здесь мало знать стандартные приёмы. Нужно самому найти путь к решению — и именно в этом проявляются твои способности'),
   },
   studyProgram: {
     title: typograf('Учебная программа'),
@@ -288,4 +296,4 @@ export const data = {
     consentError: typograf('Необходимо ваше согласие'),
     unavailableMessage: typograf('Отправка заявки пока недоступна.'),
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, expertQuote: PersonQuoteProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
