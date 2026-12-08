@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { SubjectBenefitsProps } from '../model/SubjectBenefits.types'
 import SubjectBenefitCard from './SubjectBenefitCard.vue'
-import SubjectMentorCard from './SubjectMentorCard.vue'
 
 defineProps<SubjectBenefitsProps>()
 </script>
@@ -14,6 +13,6 @@ defineProps<SubjectBenefitsProps>()
     <div class="mt-8 grid gap-7 sm:grid-cols-3 md:mt-16">
       <SubjectBenefitCard v-for="item in items" :key="item.title" v-bind="item" />
     </div>
-    <SubjectMentorCard v-if="mentor" v-bind="mentor" class="mt-10" />
+    <UiPersonCard v-if="mentor" v-bind="mentor" class="mt-10" />
   </section>
 </template>

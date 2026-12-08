@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { SubjectMentor } from '../model/SubjectBenefits.types'
+import type { PersonCardProps } from './PersonCard.types'
 
-defineProps<SubjectMentor>()
+defineProps<PersonCardProps>()
 </script>
 
 <template>
@@ -11,7 +11,7 @@ defineProps<SubjectMentor>()
       <NuxtImg :src="image" :alt="name.join(' ')" class="mx-auto w-full max-w-100 md:max-w-125" />
       <div>
         <UiHeading as="h3" variant="custom" class="text-2xl leading-tight font-semibold lg:text-4xl lg:leading-tight"><template v-for="(line, index) in name" :key="line"><br v-if="index" />{{ line }}</template></UiHeading>
-        <UiText variant="custom" class="mt-3 text-base font-bold italic">{{ role }}</UiText>
+        <UiText v-if="role" variant="custom" class="mt-3 text-base font-bold italic">{{ role }}</UiText>
         <UiText v-if="description" variant="custom" class="mt-5">{{ description }}</UiText>
         <ul v-if="achievements?.length" class="mt-5 list-disc space-y-3 pl-4 text-base">
           <li v-for="achievement in achievements" :key="achievement">{{ achievement }}</li>

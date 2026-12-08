@@ -1,6 +1,7 @@
 import type { SubjectHeroProps } from '~/widgets/subject-hero'
 import type { SeasonBannerProps } from '~/widgets/season-banner'
 import type { SubjectBenefitsProps } from '~/widgets/subject-benefits'
+import type { SubjectTeachersProps } from '~/widgets/subject-teachers'
 import type { StudyProgramProps } from '~/widgets/study-program'
 import type { ProfiProgramProps } from '~/widgets/profi-program'
 import type { DailyScheduleProps } from '~/widgets/daily-schedule'
@@ -43,6 +44,35 @@ export const data = {
         'Тренер юниорской сборной, которая представляет Россию на естественно-научной международной олимпиаде',
       ].map(typograf),
     },
+  },
+  teachers: {
+    title: ['Преподаватели', 'направления'].map(typograf),
+    items: [
+      {
+        name: ['Капитанов', 'Иван Васильевич'].map(typograf),
+        image: '/images/teachers/teacher-1.png',
+        background: '/images/subject-benefits/bg.png',
+        achievements: ['Студент ЛФИ МФТИ', 'Преподаватель олимпиадной физики на образовательных сменах для школьников', 'Победитель перечневых олимпиад, член жюри Кубка ЛФИ'].map(typograf),
+      },
+      {
+        name: ['Соколов', 'Игорь Вячеславович'].map(typograf),
+        image: '/images/teachers/teacher-2.png',
+        background: '/images/subject-benefits/bg.png',
+        achievements: ['Студент ЛФИ МФТИ', 'Преподаватель олимпиадной физики', 'Победитель перечневых олимпиад', 'Член жюри Кубка ЛФИ'].map(typograf),
+      },
+      {
+        name: ['Шлыков', 'Николай Юрьевич'].map(typograf),
+        image: '/images/teachers/teacher-3.png',
+        background: '/images/subject-benefits/bg.png',
+        achievements: ['Студент ЛФИ МФТИ', 'Сотрудник Физического института им. П. Н. Лебедева РАН', 'Преподаватель практических занятий в ОЦ «Сириус»', 'Член жюри регионального этапа ВсОШ по физике и Кубка ЛФИ'].map(typograf),
+      },
+      {
+        name: ['Мася', 'Максим Дмитриевич'].map(typograf),
+        image: '/images/teachers/teacher-4.png',
+        background: '/images/subject-benefits/bg.png',
+        achievements: ['Выпускник МФТИ', 'Преподаватель олимпиадной физики на образовательных сменах МФТИ для школьников'].map(typograf),
+      },
+    ],
   },
   studyProgram: {
     title: typograf('Учебная программа'),
@@ -97,4 +127,4 @@ export const data = {
     consentError: typograf('Необходимо ваше согласие'),
     unavailableMessage: typograf('Отправка заявки пока недоступна.'),
   },
-} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }
+} satisfies { hero: SubjectHeroProps, seasonBanner: SeasonBannerProps, benefits: SubjectBenefitsProps, teachers: SubjectTeachersProps, studyProgram: StudyProgramProps, profiProgram: ProfiProgramProps, dailySchedule: DailyScheduleProps, application: SubjectApplicationProps }

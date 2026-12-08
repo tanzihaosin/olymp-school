@@ -1,3 +1,5 @@
+import type { PersonCardProps } from '~/shared/ui/person-card'
+
 export interface SubjectBenefit {
   title: string
   description?: string
@@ -8,14 +10,6 @@ export interface SubjectBenefit {
 export interface SubjectBenefitsProps {
   title: string[]
   items: SubjectBenefit[]
-  mentor?: SubjectMentor
+  mentor?: PersonCardProps
 }
 
-export interface SubjectMentor {
-  name: string[]
-  role: string
-  image: string
-  background: string
-  achievements?: string[]
-  description?: string
-}
