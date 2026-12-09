@@ -5,6 +5,7 @@ import { PersonQuote } from '~/widgets/person-quote'
 import { AboutSchool } from '~/widgets/home/about-school'
 import { SchoolStatistics } from '~/widgets/home/school-statistics'
 import { Atmosphere } from '~/widgets/home/atmosphere'
+import { Faces } from '~/widgets/home/faces'
 import { Directions } from '~/widgets/home/directions'
 import { SessionDates } from '~/widgets/home/session-dates'
 import { SessionFormat } from '~/widgets/session-format'
@@ -52,6 +53,7 @@ if (siteUrl) useHead({ link: [{ rel: 'canonical', href: siteUrl }] })
     <SchoolStatistics v-bind="data.schoolStatistics" />
     <PersonQuote v-bind="data.expertQuote" />
     <Atmosphere v-bind="data.atmosphere" />
+    <Faces v-bind="data.faces" />
     <Directions v-bind="data.directions" />
     <SessionDates v-bind="data.sessionDates" />
     <SessionFormat v-bind="data.sessionFormat" />
